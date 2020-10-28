@@ -101,7 +101,7 @@ h4. NOTES & EXAMPLES:
      The first sample is placed at xStart second or xStart Hz as defined in the parameter file and log-regular samples are created on both sides. User may set xStart='Nyquist' in the
      parameter file to set the Nyquist frequency as the reference. The former option will result the  same period or frequency samples regardless of the station sampling interval
  
-          python bin/ntk_computePSD.py param=computePSD net=NM sta=SLM loc=DASH start=2009-11-01T11:00:00 end=2009-11-01T12:00:00 type=frequency mode=0
+          @python bin/ntk_computePSD.py param=computePSD net=NM sta=SLM loc=DASH start=2009-11-01T11:00:00 end=2009-11-01T12:00:00 type=frequency mode=0@
  
      At this time the FDSN services is not able to remove instrument response from infrasound data if the response is a polynomial
      to process infrasound data, in the configuration file change the channel to BDF and the requestClient to IRIS
