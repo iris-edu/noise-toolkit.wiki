@@ -52,7 +52,7 @@ h2.   NOTES
  
 h2.   COMMENTS/QUESTIONS/SUGGESTIONS:
 
-* *We welcome patches and enhancements to this software*. When developing patches, please pay particular attention to ease of use and maintenance and also keep dependencies to a minimum ("contact the project":/users/38).
+* *We welcome patches and enhancements to this software*. When developing patches, please pay particular attention to ease of use and maintenance and also keep dependencies to a minimum.
 * for issues, file a ticket under Issues
 
 h2.   HISTORY
