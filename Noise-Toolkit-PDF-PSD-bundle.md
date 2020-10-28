@@ -1,5 +1,3 @@
-# Noise Toolkit PDF/PSD bundle
-
 
  
 ## DESCRIPTION:
