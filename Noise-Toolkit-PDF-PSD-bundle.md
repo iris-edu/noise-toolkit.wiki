@@ -4,8 +4,8 @@
  
      This bundle contains Python scripts to: 
      * request/read waveforms for given network/station/location/channels using the obspy FDSN client
-     * compute and populate an hourly "PSD database"
-     * extract PSDs and PDFs from the "PSD database"
+     * compute and populate an hourly _PSD database_
+     * extract PSDs and PDFs from the _PSD database_
  
 ## QUICK START
 
