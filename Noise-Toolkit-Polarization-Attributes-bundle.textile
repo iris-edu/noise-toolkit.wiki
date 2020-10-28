@@ -1,0 +1,34 @@
+Summary
+
+The Polarization bundle of the Noise Toolkit is based on the eigen-decomposition of the spectra covariance matrix of a sliding window of three-component seismic data, as described by Koper and Hawley (2010). The derived frequency dependent polarization attributes are:
+
+* degree of polarization (β^2) - a measure of the extent to which noise is organized
+* polarization azimuth (θH) - a horizontal direction parameter representing azimuth of the polarization ellipsoid 
+* polarization inclination (θV) - a vertical direction parameter representing inclination of the polarization ellipsoid
+* phase difference between components:
+     o	phase difference between the vertical and principal horizontal components (Φ VH)
+     o	phase difference between the horizontal components (Φ HH)
+
+!http://ds.iris.edu/files/products/noisetoolkit/github_images/NTK_POLAR_ANGLE_NM-SLM-BH_2009.png!
+
+*Figure 1.* Plot of the polarization parameters obtained by processing one hour of BHZ, BHN, BHE data of the  NM.SLM station (St. Louis, MO station, Cooperative New Madrid Seismic Network, NM) between 2009-01-01 01:00:00.0 and 2009-01-01 02:00:00.0 UTC.
+
+This bundle is composed of 3 "Python scripts":
+
+* *ntk_computePolarization.py* – an ObsPy script to calculate polarization parameters for a given station and time window
+* *ntk_extractPolarHour.py* – a Python script to extract polarization parameters for the given channels and bounding parameters
+* *ntk_binPolarDay.py* – a Python script to bin polarization attributes to daily files for a given channel tag and bounding parameters
+
+Contributions
+
+*We welcome patches and enhancements to this software*. When developing patches, please pay particular attention to ease of use and maintenance and also keep dependencies to a minimum .
+
+References:
+
+* Koper K.D, and V.L. Hawley, Frequency dependent polarization analysis of ambient seismic noise recorded at a broadband seismometer in the Central United States, Earthquake Science, 23, 439-447, 2010. "doi:10.1007/s11589-010-0743-5":http://doi.org/10.1007/s11589-010-0743-5.
+
+Credits
+* IRIS DMC Products Team
+* Keith Koper University of Utah
+
+
