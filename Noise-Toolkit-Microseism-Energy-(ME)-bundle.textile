@@ -67,7 +67,8 @@ Use below examples to run/test the scripts and become familiar with them and edi
 h3. Parameters
 
 All parameters are under the *param* directory. The "common.py" parameter file contains basic parameters shared by all parameter files. Please review ALL parameter to TO familiarize yourself with the script capabilities. For more information about this bundle, visit the IRIS DMC Noise Toolkit Data Product web page at:
-            http://ds.iris.edu/ds/products/noise-toolkit/
+
+            "http://ds.iris.edu/ds/products/noise-toolkit/":http://ds.iris.edu/ds/products/noise-toolkit/
 
 h3. Script: *ntk_computePower.py*
  
