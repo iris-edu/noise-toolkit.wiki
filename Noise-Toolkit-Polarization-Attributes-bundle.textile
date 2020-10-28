@@ -89,14 +89,14 @@ mode: plot - run in plot mode; time - run in timing mode;  verbose - run in verb
  
 
 h4. NOTES & EXAMPLES: 
- 
-     IN ALL EXAMPLES IT IS ASSUMED THAT THE COMMAND IS ISSUED UNDER THE IRIS_NTK/ DIRECTORY
- 
+  <br /><br />
+     *IN ALL EXAMPLES IT IS ASSUMED THAT THE COMMAND IS ISSUED UNDER THE IRIS_NTK/ DIRECTORY*
+  <br /><br />
      Please note that the "DeprecationWarning: Development and maintenance efforts will focus on the new obspy.fdsn client....." message
 that you receive from the script is caused by script loading the IRIS module and should not affect the run
   
      Use the run in plot or verbose mode to tune the parameters before a production run (mode=0, minimum message output):
- 
+  <br /><br />
 @python bin/ntk_computePolarization.py param=computePolarization net=NM sta=SLM loc=DASH start=2009-01-01T01:00:00 end=2009-01-01T02:00:00 type=frequency mode=0@
  
      Use the x-axis type to not only define the axis type but also ask the script to create regular sampling in the corresponding 
@@ -104,19 +104,20 @@ log period or log frequency. The first sample is placed at xStart second or xSta
 log-regular samples are created on both sides. User may set xStart='Nyquist' in the parameter file to set the Nyquist 
 frequency as the reference. The former option will result the  same period or frequency samples regardless of the station 
 sampling interval
- 
+  <br /><br />
 @python bin/ntk_computePolarization.py param=computePolarization net=NM sta=SLM loc=DASH start=2009-01-01T00:00:00 end=2009-01-02T00:00:00 type=frequency mode=0@ 
 
      If you already have your waveform data saved on a local storage as valid file format such as SAC, MSEED, CSS, etc.
 (see #supported-formats at http://docs.obspy.org/packages/autogen/obspy.core.stream.read.html#supported-formats)
 then you can instruct the script to get the waveform data from these files and connect to Web Services for the response information
 only. To do this you need to update two parameters in your parameter file (such pas param/computePolarization.py):
-     
+      <br /><br />
      set 
-@requestClient = "FILES"  to flag the script that the waveform data are coming from file
-       fileTag       = "{IRIS_NTK_PSD}/data/TEST/SAC/W*.SAC" to tell it which files to look at@
+ <br /><br />
+_requestClient = "FILES"  to flag the script that the waveform data are coming from file
+       fileTag       = "{IRIS_NTK_PSD}/data/TEST/SAC/W*.SAC" to tell it which files to look at_
     
- 
+  <br /><br />
 @python bin/ntk_computePolarization.py param=computePolarization net=TA sta=W5 loc=DASH start=2014-03-17T04:30:00 end=2014-03-17T05:30:00 type=frequency mode=plot@
  
      the most time consuming part of the process is the waveform request.  Keep your requests at reasonable size. Requesting 
@@ -126,10 +127,10 @@ and re-queue the timed out requests again.
  
     for production runs run one or more instances of scripts as a background process. In our limited testing each 
 3-channel 1 hour time window with 50% overlap takes about 17 seconds to process.
-     
+      <br /><br />
 @nohup python bin/ntk_computePolarization.py param=computePolarization net=TA sta=W56A loc=DASH start=2014-03-17T04:30:00 end=2014-03-17T05:30:00 type=frequency mode=time >& /tmp/polarW56A_2014 &@     
      for more information on FDSN WS specifications see
-  
+   <br /><br />
 @"www.fdsn.org/webservices/FDSN-WS-Specifications-1.1.pdf":http://www.fdsn.org/webservices/FDSN-WS-Specifications-1.1.pdf@ 
 
 
@@ -163,7 +164,7 @@ h4. NOTES & EXAMPLES:
     
      The output is similar to the output of the ntk_extractPsdHour.py script of the *PDF/PSD bundle* and "PQLX's exPSDhour script":http://pubs.usgs.gov/of/2010/1292/pdf/OF10-1292.pdf 
 with additional polarization attributes. The output path/file name are displayed at the end of the run.
- 
+  <br /><br />
  
 @python bin/ntk_extractPolarHour.py param=extractPolarHour net=NM sta=SLM loc=DASH chandir=BHZ_BHE_BHN start=2009-01-01T00:00:00 end=2009-01-02T00:00:00 type=period mode=0@ 
 
@@ -177,7 +178,7 @@ h4.   USAGE:
     
                                                                     
 <pre>
-                                                       
+  <br /><br />                                                      
 python bin/ntk_binPolarDay.py param=binPolarDay net=NM sta=SLM loc=DASH chandir=BHZ_BHE_BHN start=2009-01-01 end=2009-01-02 type=frequency mode=0
    
 param: configuration file name 
