@@ -140,7 +140,7 @@ h4. NOTES & EXAMPLES:
 @nohup python bin/ntk_computePSD.py param=computePSD net=NM sta=SLM  loc=DASH start=2010-01-01T00:00:00 end=2011-01-01T00:00:00 type=period mode=0 >& /tmp/psdSLM_2010 &@     
      for more information on FDSN WS specifications see
   
-@"http://www.fdsn.org/webservices/FDSN-WS-Specifications-1.1.pdf":http://www.fdsn.org/webservices/FDSN-WS-Specifications-1.1.pdf@ 
+"http://www.fdsn.org/webservices/FDSN-WS-Specifications-1.1.pdf":http://www.fdsn.org/webservices/FDSN-WS-Specifications-1.1.pdf 
 
 
 h3. SCRIPT: *ntk_extractPsdHour.py*
