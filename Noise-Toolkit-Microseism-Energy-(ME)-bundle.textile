@@ -15,7 +15,7 @@ h3. Installation:
              . matplotlib
              . numpy
              . scipy
-     * download the latest bundle from the "Files area":/projects/noise-toolkit-microseism-energy-me-bundle/files
+     * download the package under the installation directory.
      * untar the bundle where you want to install (if you are also installing or have installed the PDF/PSD bundle of the Noise toolkit, 
        it is recommended to install them both under the same directory.)
       *WARNING*: untaring this bundle over an existing installation will overwrite the files. Make sure to save any changes you have made to scripts or parameter files, 
@@ -28,7 +28,7 @@ h3.   Running the scripts:
 
 h4.  If you want to go through a complete cycle of microseism computation, including PSD calculations:
 
-The bundle includes an example script (*run_Example.bat* for the Windows users and *run_Example.csh* for others) under the top directory to get you started (requires the "NTK PSD/PDF bundle":/projects/noise-toolkit-pdf-psd-bundle). Script processes the BHZ channel of the CU.GTBY station with location code of *00* between 2012-10-24 00:00:00 UTC and 2012-10-27 00:00:00 UTC. This time window coincides with "Hurricane Sandy":/ds/products/meql-hurricane-sandy/ . At each step pay attention to the *COMMAND* output line that tells you the command it is using for that step: 
+The bundle includes an example script (*run_Example.bat* for the Windows users and *run_Example.csh* for others) under the top directory to get you started (requires the "NTK PSD/PDF bundle":https://github.com/iris-edu/noise-toolkit/wiki/Noise-Toolkit-PDF-PSD-bundle). Script processes the BHZ channel of the CU.GTBY station with location code of *00* between 2012-10-24 00:00:00 UTC and 2012-10-27 00:00:00 UTC. This time window coincides with "Hurricane Sandy":https://ds.iris.edu/ds/products/meql-hurricane-sandy/ . At each step pay attention to the *COMMAND* output line that tells you the command it is using for that step: 
 
 The steps are:
 
@@ -42,7 +42,7 @@ The steps are:
 
 h4. If you already have a PSD file:
 
-with format similar to the output of either *ntk_extractPsdHour.py script* (see the "NTK PSD/PDF bundle":/projects/noise-toolkit-pdf-psd-bundle) or  "PQLX's exPSDhour script":http://pubs.usgs.gov/of/2010/1292/pdf/OF10-1292.pdf, use examples provided in the following sections:
+with format similar to the output of either *ntk_extractPsdHour.py script* (see the "NTK PSD/PDF bundle":https://github.com/iris-edu/noise-toolkit/wiki/Noise-Toolkit-PDF-PSD-bundle) or  "PQLX's exPSDhour script":http://pubs.usgs.gov/of/2010/1292/pdf/OF10-1292.pdf, use examples provided in the following sections:
 
            # compute power from the PSD values by running the *bin/ntk_computePower.py* script
            # use the *bin/ntk_medianPower.py* script to obtain the median power over the desired window length from the computed PSD powers in the previous step
@@ -50,8 +50,8 @@ with format similar to the output of either *ntk_extractPsdHour.py script* (see 
  
 h2.   COMMENTS/QUESTIONS/SUGGESTIONS:
 
-* *We welcome patches and enhancements to this software*. When developing patches, please pay particular attention to ease of use and maintenance and also keep dependencies to a minimum ("contact the project":/users/38).
-* for issues, file a ticket under "New Issue":/projects/noise-toolkit-pdf-psd-bundle/issues/new
+* *We welcome patches and enhancements to this software*. When developing patches, please pay particular attention to ease of use and maintenance and also keep dependencies to a minimum.
+* for issues, file a ticket under Issues
 
 h2.   HISTORY 
      * R 0.6.0  2015-04-30 Manoch: Beta release
@@ -94,7 +94,7 @@ h4. notes:
  
      * In all examples it is assumed that the command is issued under the IRIS_NTK/ directory
      * The input PSD file should have the same format as the output of the ntk_extractPsdHour.py 
-       script (see "NTK PSD/PDF bundle":/projects/noise-toolkit-pdf-psd-bundle) or PQLX's "*exPSDhour* script":http://pubs.usgs.gov/of/2010/1292/pdf/OF10-1292.pdf
+       script (see "NTK PSD/PDF bundle":https://github.com/iris-edu/noise-toolkit/wiki/Noise-Toolkit-PDF-PSD-bundle) or PQLX's "*exPSDhour* script":http://pubs.usgs.gov/of/2010/1292/pdf/OF10-1292.pdf
      * Use the run in verbose mode to tune the parameters before a production run (mode=0):
 
 h4. Example: 
@@ -213,7 +213,7 @@ h3.  COPYRIGHT (C) 2015  Product Team, IRIS Data Management Center
      MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
      Lesser General Public License (GNU-LGPL) for more details.  The
      GNU-LGPL and further information can be found here:
-     http://www.gnu.org/
+     "http://www.gnu.org":http://www.gnu.org/
  
      You should have received a copy of the GNU Affero General Public License
-     along with this program.  If not, see <http://www.gnu.org/licenses/>.
+     along with this program.  If not, see "http://www.gnu.org/licenses/":http://www.gnu.org/licenses/.
