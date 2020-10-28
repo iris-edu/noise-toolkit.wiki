@@ -200,7 +200,7 @@ h4.  INPUT:
  
 h4. NOTES & EXAMPLES: 
  
-    
+     <br /><br />
 @python bin/ntk_binPolarDay.py param=binPolarDay net=NM sta=SLM loc=DASH chandir=BHZ_BHE_BHN start=2009-01-01 end=2009-01-02 type=frequency mode=0@
      Full path to the output data file(s) is provided at the end of the run. You may turn off hourly file output via the configuration file
 
