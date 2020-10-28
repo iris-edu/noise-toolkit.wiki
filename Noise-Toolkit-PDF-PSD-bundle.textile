@@ -189,13 +189,13 @@ SCRIPT: *ntk_binPsdDay.py*
      The ntk_computePSD.py output files
  
  
-### NOTES & EXAMPLES: 
+* NOTES & EXAMPLES: 
  
     
 `python bin/ntk_binPsdDay.py param=binPsdDay net=NM sta=SLM loc=DASH chan=BHZ start=2009-01-01 end=2009-01-06 type=period mode=0`
      Full path to the output data file(s) is provided at the end of the run. You may turn off hourly file output via the configuration file
 
-## COPYRIGHT (C) 2015  Product Team, IRIS Data Management Center 
+* COPYRIGHT (C) 2015  Product Team, IRIS Data Management Center 
  
      This bundle is provided by the IRIS DMC Data Products Team WITHOUT ANY WARRANTY AND/OR SUPPORT
  
