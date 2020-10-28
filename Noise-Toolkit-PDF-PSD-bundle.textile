@@ -11,15 +11,14 @@ h2. QUICK START
 
 h3. Installation:
  
-     See also the bundle's "INSTALL.txt file":/projects/noise-toolkit-pdf-psd-bundle/repository/raw/trunk/INSTALL.txt
+     See also the bundle's INSTALL.txt file
      * install Python on your computer
      * additional required Python modules are: 
              . matplotlib
              . numpy
              . scipy
              . obspy
-     * download *the latest* bundle from the "files area":/projects/noise-toolkit-pdf-psd-bundle/files
-     * untar the bundle where you want to install 
+     * download the package under the installation directory.
 
       *Note:* if you are installing this bundle on a PC, edit the *param/common.py* file and set the *namingConvention* parameter to 'WINDOWS'   
  
@@ -48,8 +47,8 @@ h2.   NOTES
  
 h2.   COMMENTS/QUESTIONS/SUGGESTIONS:
 
-* *We welcome patches and enhancements to this software*. When developing patches, please pay particular attention to ease of use and maintenance and also keep dependencies to a minimum ("contact the project":/users/38).
-* for issues, file a ticket under "New Issue":/projects/noise-toolkit-pdf-psd-bundle/issues/new
+* *We welcome patches and enhancements to this software*. When developing patches, please pay particular attention to ease of use and maintenance and also keep dependencies to a minimum.
+* for issues, file a ticket under Issues
 
 h2.   HISTORY
  
@@ -212,4 +211,4 @@ h2.  COPYRIGHT (C) 2015  Product Team, IRIS Data Management Center
      "www.gnu.org":http://www.gnu.org/
  
      You should have received a copy of the GNU Affero General Public License
-     along with this program.  If not, see <http://www.gnu.org/licenses/>.
+     along with this program.  If not, see "http://www.gnu.org/licenses":http://www.gnu.org/licenses/.
