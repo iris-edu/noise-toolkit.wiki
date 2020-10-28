@@ -87,57 +87,60 @@ h4. USAGE:
  
 h4. NOTES & EXAMPLES: 
  
-     IN ALL EXAMPLES IT IS ASSUMED THAT THE COMMAND IS ISSUED UNDER THE IRIS_NTK/ DIRECTORY
- 
+     *IN ALL EXAMPLES IT IS ASSUMED THAT THE COMMAND IS ISSUED UNDER THE IRIS_NTK/ DIRECTORY*
+
+ <br /><br />
      Please note that the "DeprecationWarning: Development and maintenance efforts will focus on the new obspy.fdsn client....." message
      that you receive from the script is caused by script loading the IRIS module, as described below for the infrasound stations, and should not
      affect the run
   
      Use the run in plot or verbose mode to tune the parameters before a production run (mode=0):
- 
-@python bin/ntk_computePSD.py param=computePSD net=NM sta=SLM loc=DASH start=2009-01-01T00:00:00 end=2009-01-05T12:00:00 type=period mode=plot @
+ <br /><br />
+@python bin/ntk_computePSD.py param=computePSD net=NM sta=SLM loc=DASH start=2009-01-01T00:00:00 end=2009-01-05T12:00:00 type=period mode=plot@
  
      Use the x-axis type to not only define the axis type but also ask the script to create regular sampling in the corresponding log period or log frequency
      The first sample is placed at xStart second or xStart Hz as defined in the parameter file and log-regular samples are created on both sides. User may set xStart='Nyquist' in the
      parameter file to set the Nyquist frequency as the reference. The former option will result the  same period or frequency samples regardless of the station sampling interval
- 
+ <br /><br />
           @python bin/ntk_computePSD.py param=computePSD net=NM sta=SLM loc=DASH start=2009-11-01T11:00:00 end=2009-11-01T12:00:00 type=frequency mode=0@
  
      At this time the FDSN services is not able to remove instrument response from infrasound data if the response is a polynomial
      to process infrasound data, in the configuration file change the channel to BDF and the requestClient to IRIS
- 
+ <br /><br />
 @python bin/ntk_computePSD.py param=computePSD net=TA sta=959A loc=EP chan=BDF  start=2013-10-01T11:00:00 end=2013-10-01T12:00:00 type=frequency mode=0@
  
      If you already have your waveform data saved on a local storage as valid file format such as SAC, MSEED, CSS, etc.
      (see the supported-formats at "https://docs.obspy.org/packages/autogen/obspy.core.stream.read.html#obspy.core.stream.read":https://docs.obspy.org/packages/autogen/obspy.core.stream.read.html#obspy.core.stream.read)
      then you can instruct the script to get the waveform data from these files and connect to Web Services for the response information
      only. To do this you need to update two parameters in your parameter file (such pas param/computePSD.py):
-     
-     set 
-@requestClient = "FILES"  to flag the script that the waveform data are coming from file
-       fileTag       = "{IRIS_NTK_PSD}/data/TEST/SAC/W*.SAC" to tell it which files to look at@
+     <br /><br />
+     set _requestClient = "FILES"_  to flag the script that the waveform data are coming from file and _fileTag       = "{IRIS_NTK_PSD}/data/TEST/SAC/W*.SAC"_ to tell it which files to look at
     
- 
+ <br /><br />
 @python bin/ntk_computePSD.py param=computePSD net=TA sta=W5 loc=DASH start=2014-03-17T04:30:00 end=2014-03-17T05:30:00 type=period mode=0@
  
      the most time consuming part of the process is the waveform request. Use BH? channel to request multiple channels (3 channels) at the same
      time. This will cut down on the number of trips to get waveforms
  
      you can further cut the number of requests, when possible, by providing only 2 common characters of station name. This will be very helpful in processing data 
+
      for arrays like TA that uses very uniform station naming, in example below TA.O6 --> TA.*O6*
- 
+  <br /><br />
 @python bin/ntk_computePSD.py param=computePSD net=TA sta=O6 loc=DASH start=2013-10-01T11:00:00 end=2013-10-01T12:00:00 type=period mode=0@ 
+
      in example below TA.25 --> TA.*25*
- 
+  <br /><br />
 @python bin/ntk_computePSD.py param=computePSD net=TA sta=25 loc=DASH start=2013-10-01T11:00:00 end=2013-10-01T12:00:00 type=period mode=0@ 
+
      keep your requests at reasonable size. Requesting too many stations may cause timeouts. Script will only write the timeout message and has no way
      of handling it. Even for smaller requests there is a chance that data requests fail when timeout is reported. User should scan the output messages and re-queue the
      timed out requests again.
  
      for production runs run one or more instances of scripts as a background process. In our limited testing each 3-channel 1 hour time window with 50% overlap takes
      about 15 seconds to process.
-     
+      <br /><br />
 @nohup python bin/ntk_computePSD.py param=computePSD net=NM sta=SLM  loc=DASH start=2010-01-01T00:00:00 end=2011-01-01T00:00:00 type=period mode=0 >& /tmp/psdSLM_2010 &@     
+
      for more information on FDSN WS specifications see
   
 "http://www.fdsn.org/webservices/FDSN-WS-Specifications-1.1.pdf":http://www.fdsn.org/webservices/FDSN-WS-Specifications-1.1.pdf 
@@ -193,6 +196,7 @@ h3. NOTES & EXAMPLES:
  
     
 @python bin/ntk_binPsdDay.py param=binPsdDay net=NM sta=SLM loc=DASH chan=BHZ start=2009-01-01 end=2009-01-06 type=period mode=0@
+
      Full path to the output data file(s) is provided at the end of the run. You may turn off hourly file output via the configuration file
 
 h2.  COPYRIGHT (C) 2015  Product Team, IRIS Data Management Center 
