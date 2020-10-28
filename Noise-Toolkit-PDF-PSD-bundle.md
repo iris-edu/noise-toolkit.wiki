@@ -3,9 +3,9 @@
 ## DESCRIPTION:
  
      This bundle contains Python scripts to: 
-     *request/read waveforms for given network/station/location/channels using the obspy FDSN client
-     *compute and populate an hourly "PSD database"
-     *extract PSDs and PDFs from the "PSD database"
+     * request/read waveforms for given network/station/location/channels using the obspy FDSN client
+     * compute and populate an hourly "PSD database"
+     * extract PSDs and PDFs from the "PSD database"
  
 ## QUICK START
 
@@ -50,7 +50,7 @@
 ## COMMENTS/QUESTIONS/SUGGESTIONS:
 
 * *We welcome patches and enhancements to this software*. When developing patches, please pay particular attention to ease of use and maintenance and also keep dependencies to a minimum ("contact the project":/users/38).
-* for issues, file a ticket under "New Issue":/projects/noise-toolkit-pdf-psd-bundle/issues/new
+* for issues, file a ticket under New Issue
 
 ## HISTORY
  
