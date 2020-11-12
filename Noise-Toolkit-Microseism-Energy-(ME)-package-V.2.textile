@@ -1,6 +1,6 @@
 h2. DESCRIPTION:
  
-     This bundle contains 3 Python scripts to: 
+     This package contains 3 Python scripts to: 
      * calculate power of each PSD window (by default 1 hour) over selected bins (period bands)
      * calculate median power from the PSD powers (by default hourly PSD power) using a sliding window of a given length (e.g., 12 hours)
      * plot median powers computed from a series of PSD powers
@@ -9,26 +9,26 @@ h2. QUICK START
 
 h3. Installation:
  
-      See also the bundle's INSTALL.txt file
+      See also the package's INSTALL.txt file
      * install Python on your computer
      * additional required Python modules are:
              . matplotlib
              . numpy
              . scipy
      * download the package under the installation directory.
-     * untar the bundle where you want to install (if you are also installing or have installed the PDF/PSD bundle of the Noise toolkit, 
+     * untar the package where you want to install (if you are also installing or have installed the PDF/PSD package of the Noise toolkit, 
        it is recommended to install them both under the same directory.)
-      *WARNING*: untaring this bundle over an existing installation will overwrite the files. Make sure to save any changes you have made to scripts or parameter files, 
-      including  *param/common.py* used also by PDF/PSD bundle.
+      *WARNING*: untaring this package over an existing installation will overwrite the files. Make sure to save any changes you have made to scripts or parameter files, 
+      including  *param/common.py* used also by PDF/PSD package.
  
-      *Note:* if you are installing this bundle on a PC, edit the *param/common.py* file and set the *namingConvention* parameter to 'WINDOWS'   
+      *Note:* if you are installing this package on a PC, edit the *param/shared.py* file and set the *namingConvention* parameter to 'WINDOWS'   
 
  
 h3.   Running the scripts:
 
 h4.  If you want to go through a complete cycle of microseism computation, including PSD calculations:
 
-The bundle includes an example script (*run_Example.bat* for the Windows users and *run_Example.csh* for others) under the top directory to get you started (requires the "NTK PSD/PDF bundle":https://github.com/iris-edu/noise-toolkit/wiki/Noise-Toolkit-PDF-PSD-bundle). Script processes the BHZ channel of the CU.GTBY station with location code of *00* between 2012-10-24 00:00:00 UTC and 2012-10-27 00:00:00 UTC. This time window coincides with "Hurricane Sandy":https://ds.iris.edu/ds/products/meql-hurricane-sandy/ . At each step pay attention to the *COMMAND* output line that tells you the command it is using for that step: 
+The package includes an example script (*run_Example.bat* for the Windows users and *run_Example.csh* for others) under the top directory to get you started (requires the "NTK PSD/PDF package":https://github.com/iris-edu/noise-toolkit/wiki/Noise-Toolkit-PDF-PSD-package-V.2). Script processes the BHZ channel of the CU.GTBY station with location code of *00* between 2012-10-24 00:00:00 UTC and 2012-10-27 00:00:00 UTC. This time window coincides with "Hurricane Sandy":https://ds.iris.edu/ds/products/meql-hurricane-sandy/ . At each step pay attention to the *COMMAND* output line that tells you the command it is using for that step: 
 
 The steps are:
 
@@ -42,7 +42,7 @@ The steps are:
 
 h4. If you already have a PSD file:
 
-with format similar to the output of either *ntk_extractPsdHour.py script* (see the "NTK PSD/PDF bundle":https://github.com/iris-edu/noise-toolkit/wiki/Noise-Toolkit-PDF-PSD-bundle) or  "PQLX's exPSDhour script":http://pubs.usgs.gov/of/2010/1292/pdf/OF10-1292.pdf, use examples provided in the following sections:
+with format similar to the output of either *ntk_extractPsdHour.py script* (see the "NTK PSD/PDF package":https://github.com/iris-edu/noise-toolkit/wiki/Noise-Toolkit-PDF-PSD-package.V2) or  "PQLX's exPSDhour script":http://pubs.usgs.gov/of/2010/1292/pdf/OF10-1292.pdf, use examples provided in the following sections:
 
            # compute power from the PSD values by running the *bin/ntk_computePower.py* script
            # use the *bin/ntk_medianPower.py* script to obtain the median power over the desired window length from the computed PSD powers in the previous step
@@ -56,7 +56,7 @@ h2.   COMMENTS/QUESTIONS/SUGGESTIONS:
 h2.   HISTORY 
      * R 0.6.0  2015-04-30 Manoch: Beta release
      * 2014-10-07 Manoch: compute power based on a combined PSD file
-               with format similar to output of the ntk_extractPsdHour.py script (see NTK PSD/PDF bundle)
+               with format similar to output of the ntk_extractPsdHour.py script (see NTK PSD/PDF package)
      * 2013-10-07 Manoch: revision for production test
      * 2013-03-14 Manoch: created
 
@@ -66,7 +66,7 @@ Use below examples to run/test the scripts and become familiar with them and edi
  
 h3. Parameters
 
-All parameters are under the *param* directory. The "common.py" parameter file contains basic parameters shared by all parameter files. Please review ALL parameter to TO familiarize yourself with the script capabilities. For more information about this bundle, visit the IRIS DMC Noise Toolkit Data Product web page at:
+All parameters are under the *param* directory. The "common.py" parameter file contains basic parameters shared by all parameter files. Please review ALL parameter to TO familiarize yourself with the script capabilities. For more information about this package, visit the IRIS DMC Noise Toolkit Data Product web page at:
 
             "http://ds.iris.edu/ds/products/noise-toolkit/":http://ds.iris.edu/ds/products/noise-toolkit/
 
