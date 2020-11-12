@@ -3,7 +3,7 @@ h3. Summary V.2.0
 The IRIS DMC *Noise Toolkit data product* is a collection of three open-source packages that provide relatively simple 
 Python 3 /ObsPy scripts to:
 
-* compute power spectral density (PSD) of station waveform data using customized parameters (Noise Toolkit PDF/PSD package)
+* compute power spectral density (PSD) of station waveform data using customized parameters ("Noise Toolkit PDF/PSD package":https://github.com/iris-edu/noise-toolkit/wiki/Noise-Toolkit-PDF-PSD-package-V.2)
 * compute microseism energy from PSDs at different frequency bands (Noise Toolkit Microseism Energy package)
 * perform frequency dependent polarization analysis of the waveform data (Noise Toolkit Polarization Analysis package)
 
