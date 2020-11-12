@@ -85,7 +85,13 @@ h2. USER'S GUIDE
  
 Use below examples to run/test the scripts and become familiar with them and edit the parameter files under the *param* directory to change parameters based on your needs.
  
- 
+ h3. Parameters
+
+All parameters are under the *param* directory. The "shared.py" parameter file contains basic parameters shared by all parameter files. Please review ALL parameter to familiarize yourself with the script capabilities. For more information about this package, visit the IRIS DMC Noise Toolkit Data Product web page at:
+
+            "http://ds.iris.edu/ds/products/noise-toolkit/":http://ds.iris.edu/ds/products/noise-toolkit/
+
+
 h3. SCRIPT: *ntk_computePSD.py*
  
 A Python 3 script that calculates average power spectral densities for a given station. The script:
