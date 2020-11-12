@@ -101,7 +101,7 @@ h4. notes:
  
      * In all examples it is assumed that the command is issued under the root/ directory
      * The input PSD file should have the same format as the output of the ntk_extractPsdHour.py 
-       script (see "NTK PSD/PDF bundle":https://github.com/iris-edu/noise-toolkit/wiki/Noise-Toolkit-PDF-PSD-bundle-V.2) or PQLX's "*exPSDhour* script":http://pubs.usgs.gov/of/2010/1292/pdf/OF10-1292.pdf
+       script (see "NTK PSD/PDF bundle":https://github.com/iris-edu/noise-toolkit/wiki/Noise-Toolkit-PDF-PSD-package-V.2) or PQLX's "*exPSDhour* script":http://pubs.usgs.gov/of/2010/1292/pdf/OF10-1292.pdf
      * Use the run in verbose mode to tune the parameters before a production run (verbose=0):
 
 h3. Examples: 
