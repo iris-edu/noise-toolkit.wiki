@@ -55,7 +55,7 @@ h2.   HISTORY
      * 2013-10-07 revision for production test
      * 2013-03-14 created
 
-h2. USER"S GUIDE
+h2. USERS GUIDE
  
 Use below examples to run/test the scripts and become familiar with them and edit the parameter files under the *param* directory to change parameters based on your needs.
  
