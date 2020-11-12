@@ -139,12 +139,12 @@ The following example limits channel to BHZ, processes only one hour (default) a
 
 @python bin/ntk_computePSD.py param=computePSD net=TA sta=O18A loc=DASH chan=BHZ start=2008-08-14T12:00:00 end=2008-08-14T13:00:00 xtype=period sw_width=0.5 sw_shift=0.25 plot=1@
 
- <br /><br />
+ <br />
 With even more smoothing (sw_width=1):
 
 @python bin/ntk_computePSD.py param=computePSD net=TA sta=O18A loc=DASH chan=BHZ start=2008-08-14T12:00:00 end=2008-08-14T13:30:00 xtype=period sw_width=1 plot=1@
 
- <br /><br />
+ <br />
 Your request could extend over multiple days: 
 
 @python bin/ntk_computePSD.py param=computePSD net=NM sta=SLM  loc=DASH chan=BHZ start=2009-03-01T00:00:00 end=2009-03-31T00:00:00 xtype=period plot=0 verbose=0@
@@ -154,7 +154,7 @@ Your request could extend over multiple days:
      (see the supported-formats at "https://docs.obspy.org/packages/autogen/obspy.core.stream.read.html#obspy.core.stream.read":https://docs.obspy.org/packages/autogen/obspy.core.stream.read.html#obspy.core.stream.read)
      then you can instruct the script to get the waveform data from these files and connect to Web Services for the response information
      only. To do this you need to update two parameters in your parameter file (such pas param/computePSD.py):
-     <br /><br />
+     <br />
      set _requestClient = "FILES"_  to flag the script that the waveform data are coming from file and _fileTag       = "{IRIS_NTK_PSD}/data/TEST/SAC/W*.SAC"_ to tell it which files to look at
     
  <br /><br />
