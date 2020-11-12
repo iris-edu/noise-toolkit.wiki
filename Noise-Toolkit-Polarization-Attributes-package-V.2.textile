@@ -40,7 +40,7 @@ Next:
 
       * review all parameter files located under the *param* directory to get familiar with the script capabilities
       * use examples given below to run/test the scripts and become familiar with them
-      * edit the parameter files under the *IRIS_NTK/param* directory to change parameters based on your needs
+      * edit the parameter files under the *param* directory to change parameters based on your needs
  
 h2.   NOTES 
  
