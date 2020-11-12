@@ -129,7 +129,7 @@ h4. NOTES & EXAMPLES:
  
      Use the run in plot (plot=1) or verbose mode (verbose=1_ to tune the parameters before a production run (verbose=0 plot=0):
  <br /><br />
-@python bin/ntk_computePSD.py param=computePSD net=NM sta=SLM loc=DASH start=2009-01-01T00:00:00 end=2009-01-05T12:00:00 type=period mode=plot@
+@python bin/ntk_computePSD.py net=TA sta=O18A loc=DASH chan=BHZ start=2008-08-14T12:00:00 end=2008-08-14T13:00:00 xtype=period plot=1@
  
      Use the x-axis type to not only define the axis type but also ask the script to create regular sampling in the corresponding log period or log frequency
      The first sample is placed at xStart second or xStart Hz as defined in the parameter file and log-regular samples are created on both sides. User may set xStart='Nyquist' in the
