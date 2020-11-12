@@ -102,9 +102,9 @@ h4. USAGE:
  
 
 <pre>
-	ntk_computePSD.py to display the usage message
+	python bin/ntk_computePSD.py to display the usage message
 	  OR
-	ntk_computePSD.py param=FileName client=[FDSN|FILES] net=network sta=station loc=location chan=channel(s) start=YYYY-MM-DDTHH:MM:SS end=YYYY-MM-DDTHH:MM:SS xtype=[period|frequency] plot=[0|1] verbose=[0|1] timing=[0|1]
+	python bin/ntk_computePSD.py param=FileName client=[FDSN|FILES] net=network sta=station loc=location chan=channel(s) start=YYYY-MM-DDTHH:MM:SS end=YYYY-MM-DDTHH:MM:SS xtype=[period|frequency] plot=[0|1] verbose=[0|1] timing=[0|1]
 
 
 	to perform computations where:
@@ -173,21 +173,54 @@ h4. USAGE:
  
  
 <pre>
-                       configuration file name              net    sta     loc       chan       start date-time        end date-time            x-axis type  verbose on/off
-                                              |                 |      |       |         |         |                            |                     |              |     
-     python bin/ntk_extractPsdHour.py param=extractPsdHour net=NM sta=SLM loc=DASH chan=BHZ start=2009-01-01T10:00:00 end=2009-01-05T12:00:00  type=period     mode=0
+	ntk_extractPsdHour.py to display the usage message 
+	  OR
+
+	python bin/ntk_extractPsdHour.py param=FileName net=network sta=station loc=location chan=channel(s) start=YYYY-MM-DDTHH:MM:SS end=YYYY-MM-DDTHH:MM:SS xtype=[period|frequency] verbose=[0|1]
+
+	to perform binning:
+	  param		[default: extractPsdHour] the configuration file name 
+	  net		[required] network code
+	  sta		[required] station code
+	  loc		[required] location ID
+	  chan		[required] channel ID 
+	  xtype		[required] X-axis type (period or frequency for output)
+	  start		[required] start date-time (UTC) of the interval for which PSDs to be computed (format YYYY-MM-DDTHH:MM:SS)
+	  end		[required] end date-time (UTC) of the interval for which PSDs to be computed (format YYYY-MM-DDTHH:MM:SS)
+	  verbose	[0 or 1, default: 0] to run in verbose mode set to 1
+
 </pre>
  
 h4. INPUT:
  
      The ntk_computePSD.py output files
  
-h4. NOTES & EXAMPLES: 
- 
-     The output is similar to PQLX's exPSDhour script and will provide the output path/file at the end of the run
- 
- 
-@python bin/ntk_extractPsdHour.py param=extractPsdHour net=NM sta=SLM loc=DASH chan=BHZ start=2009-01-01T10:00:00 end=2009-01-05T12:00:00 type=period mode=0@ 
+h4. OUTPUT FORMAT:
+
+Date Hour X-value (period/frequency) Power with values separated using the "separator" character specified in the parameter file.
+
+h4. OUTPUT FILE:
+<pre>
+	Full path to the  output data file is provided at the end of the run. 
+
+	The output file name has the form:
+		net.sta.loc.chan.start.end.xtype.txt
+	for example:
+		TA.O18A.--.BHZ.2008-08-14.2008-08-14.period.txt
+</pre>
+
+ h4. EXAMPLES:
+
+* usage:
+	@python bin/ntk_extractPsdHour.py@
+
+* Assuming that you already have tried the following ntk_compute_PSD.py example:
+	@python bin/ntk_computePSD.py net=TA sta=O18A loc=DASH start=2008-08-14T12:00:00 end=2008-08-14T13:30:00@
+
+	you can perform PSD extraction via:
+	@python bin/ntk_extractPsdHour.py net=TA sta=O18A loc=DASH chan=BHZ start=2008-08-14T12:00:00 end=2008-08-14T12:30:00 xtype=period@
+
+
 
 h2.   SCRIPT: *ntk_binPsdDay.py*
  
