@@ -1,4 +1,4 @@
-h2. DESCRIPTION:
+h2. DESCRIPTION V.1.0:
  
      This bundle contains 3 Python scripts to: 
      * calculate power of each PSD window (by default 1 hour) over selected bins (period bands)
