@@ -5,7 +5,7 @@ Python 3 /ObsPy scripts to:
 
 * compute power spectral density (PSD) of station waveform data using customized parameters ("Noise Toolkit PDF/PSD package":https://github.com/iris-edu/noise-toolkit/wiki/Noise-Toolkit-PDF-PSD-package-V.2)
 * compute microseism energy from PSDs at different frequency bands ("Noise Toolkit Microseism Energy package":https://github.com/iris-edu/noise-toolkit/wiki/Noise-Toolkit-Microseism-Energy-(ME)-package-V.2)
-* perform frequency dependent polarization analysis of the waveform data (Noise Toolkit Polarization Analysis package)
+* perform frequency dependent polarization analysis of the waveform data ("Noise Toolkit Polarization Analysis package":https://github.com/iris-edu/noise-toolkit/wiki/Noise-Toolkit-Polarization-Attributes-package-V.2)
 
 !http://ds.iris.edu/files/products/noisetoolkit/github_images/NTK_splash.png!
 
