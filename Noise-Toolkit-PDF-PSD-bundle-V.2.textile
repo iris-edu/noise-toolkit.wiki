@@ -164,16 +164,17 @@ Requesting data from a FDSN data center, other than IRIS, is automatic and depen
 @python bin/ntk_computePSD.py param=computePSD net=GR sta=BFO loc=DASH chan=BHZ start=2020-10-01T00:00:00 end=2020-10-01T01:00:00 xtype=period plot=1@
 
 
-h3. SCRIPT: *ntk_extractPsdHour.py*
+h3.  SCRIPT: *ntk_extractPsdHour.py*
  
       a Python script to extract PSDs for a given channel and bounding parameters.
  
  
-h2. USAGE:
+h3. USAGE:
  
  
 <pre>
 	ntk_extractPsdHour.py to display the usage message 
+
 	  OR
 
 	python bin/ntk_extractPsdHour.py param=FileName net=network sta=station loc=location chan=channel(s) start=YYYY-MM-DDTHH:MM:SS end=YYYY-MM-DDTHH:MM:SS xtype=[period|frequency] verbose=[0|1]
@@ -218,14 +219,14 @@ h4. OUTPUT FILE:
 * Assuming that you already have tried the following ntk_compute_PSD.py example:
 	@python bin/ntk_computePSD.py net=TA sta=O18A loc=DASH start=2008-08-14T12:00:00 end=2008-08-14T13:30:00@
 
-	you can perform PSD extraction via:
+* Then you can perform PSD extraction via:
 	@python bin/ntk_extractPsdHour.py net=TA sta=O18A loc=DASH chan=BHZ start=2008-08-14T12:00:00 end=2008-08-14T12:30:00 xtype=period@
 
 
 
 h2.   SCRIPT: *ntk_binPsdDay.py*
  
-    A Python script to bin PSD's to daily files for a given channel and bounding parameters. 
+A Python 3 script to bin PSDs to daily files for a given channel and bounding parameters.
 
  
  
@@ -233,23 +234,52 @@ h3.   USAGE:
     
                                                                     
 <pre>
-                          configuration file name        net      sta     loc       chan     start day         end day[inclusive]   x-axis type    verbose on/off
-                                         |                 |       |       |         |           |                        |               |                    | 
-     python ntk_binPsdDay.py    param=binPsdDay        net=NM sta=SLM loc=DASH chan=BHZ start=2009-01-01         end=2009-01-06    type=period            mode=0
-   
+	ntk_binPsdDay.py to display the usage message 
+
+	  OR
+
+	ntk_binPsdDay.py param=FileName net=network sta=station loc=location chan=channel(s) start=YYYY-MM-DDTHH:MM:SS end=YYYY-MM-DDTHH:MM:SS xtype=[period|frequency] verbose=[0|1]
+
+	where:
+	  param		[default: binPsdDay] the configuration file name 
+	  net		[required] network code
+	  sta		[required] station code
+	  loc		[required] location ID
+	  chan		[required] channel ID 
+	  xtype		[required] X-axis type for output (period or frequency)
+	  start		[required] start date-time (UTC) of the binning interval (format YYYY-MM-DDTHH:MM:SS)
+	  end		[required] end date-time (UTC) of the binning interval (format YYYY-MM-DDTHH:MM:SS)
+	  verbose	[0 or 1, default: 0] to run in verbose mode set to 1
 </pre> 
 
 h3.  INPUT:
  
      The ntk_computePSD.py output files
  
+h3.  OUTPUT FORMAT:
+
+	hour X-value (period/frequency) Power with values separated using the "separator" character specified in the parameter file.
+h3.  OUTPUT FILE:
+
+	Full paths to the daily and hourly output data files are provided at the end of the run. You may turn off hourly file output via the configuration file.
+
+	The daily and hourly output file names have the following form respectively:
+		D???.bin and H???.bin (??? represents 3-digit day of the year)
+	for example:
+		D227.bin and H227.bin
+
  
 h3. NOTES & EXAMPLES: 
  
     
-@python bin/ntk_binPsdDay.py param=binPsdDay net=NM sta=SLM loc=DASH chan=BHZ start=2009-01-01 end=2009-01-06 type=period mode=0@
+	* usage:
+	@python bin/ntk_binPsdDay.py@
 
-     Full path to the output data file(s) is provided at the end of the run. You may turn off hourly file output via the configuration file
+	* Assuming that you already have tried the following ntk_compute_PSD.py example:
+	@python bin/ntk_computePSD.py net=TA sta=O18A loc=DASH start=2008-08-14T12:00:00 end=2008-08-14T13:30:00@
+
+	* Then you can perform binning via:
+	@python bin/ntk_binPsdDay.py net=TA sta=O18A loc=DASH chan=BHZ start=2008-08-14T12:00:00 end=2008-08-14T13:30:00 xtype=period@ 
 
 h2.  COPYRIGHT (C) 2015202Product Team, IRIS Data Management Center 
  
