@@ -148,14 +148,14 @@ With even more smoothing (sw_width=1):
 Your request could extend over multiple days: 
 
 @python bin/ntk_computePSD.py param=computePSD net=NM sta=SLM  loc=DASH chan=BHZ start=2009-03-01T00:00:00 end=2009-03-31T00:00:00 xtype=period plot=0 verbose=0@
-<br /><br/>
+<br />
  
-     If you already have your waveform data saved on a local storage as valid file format such as SAC, MSEED, CSS, etc.
-     (see the supported-formats at "https://docs.obspy.org/packages/autogen/obspy.core.stream.read.html#obspy.core.stream.read":https://docs.obspy.org/packages/autogen/obspy.core.stream.read.html#obspy.core.stream.read)
+     If you already have your waveform data saved on a local storage under file formats such as SAC, MSEED, CSS, etc.
+     (see the supported-formats at "docs.obspy.org/packages/autogen/obspy.core.stream.read.html#obspy.core.stream.read":https://docs.obspy.org/packages/autogen/obspy.core.stream.read.html#obspy.core.stream.read)
      then you can instruct the script to get the waveform data from these files and connect to Web Services for the response information
      only. To do this you need to update two parameters in your parameter file (such pas param/computePSD.py):
      <br />
-     set _requestClient = "FILES"_  to flag the script that the waveform data are coming from file and _fileTag       = "{IRIS_NTK_PSD}/data/TEST/SAC/W*.SAC"_ to tell it which files to look at
+     set *requestClient = "FILES"*  to flag the script that the waveform data are coming from file and *fileTag = "{IRIS_NTK_PSD}/data/TEST/SAC/W\*.SAC"_@ to tell it which files to look at
     
  <br /><br />
 @python bin/ntk_computePSD.py param=computePSD net=TA sta=W5 loc=DASH start=2014-03-17T04:30:00 end=2014-03-17T05:30:00 type=period mode=0@
