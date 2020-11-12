@@ -55,7 +55,7 @@ h2.   HISTORY
      * 2013-10-07 revision for production test
      * 2013-03-14 created
 
-h2. USERS GUIDE
+h2. USER'S GUIDE
  
 Use below examples to run/test the scripts and become familiar with them and edit the parameter files under the *param* directory to change parameters based on your needs.
  
@@ -70,7 +70,7 @@ h3. Script: *ntk_computePower.py*
       calculate power of each PSD window (by default 1 hour) over selected bin period bands as defined in the parameter file
  
  
-h4. Usage:
+h3. Usage:
  
 
 <pre>
@@ -104,7 +104,7 @@ h4. notes:
        script (see "NTK PSD/PDF bundle":https://github.com/iris-edu/noise-toolkit/wiki/Noise-Toolkit-PDF-PSD-bundle-V.2) or PQLX's "*exPSDhour* script":http://pubs.usgs.gov/of/2010/1292/pdf/OF10-1292.pdf
      * Use the run in verbose mode to tune the parameters before a production run (verbose=0):
 
-h4. Examples: 
+h3. Examples: 
 
 	* usage:
 	@python bin/ntk_computePower.py@
