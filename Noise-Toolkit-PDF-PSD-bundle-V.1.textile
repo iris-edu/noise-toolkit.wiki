@@ -1,6 +1,6 @@
 
  
-h2.   DESCRIPTION:
+h2.   DESCRIPTION (V.1.0):
  
      This bundle contains Python scripts to: 
      * request/read waveforms for given network/station/location/channels using the obspy FDSN client
