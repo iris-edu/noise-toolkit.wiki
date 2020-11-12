@@ -255,13 +255,27 @@ h4. Notes:
  
      The output file is save under both "PNG" and "EPS" formats.
 
-h4.  Example:
+h4.  Examples:
 
-@python bin/ntk_plotPower.py param=plotPower net=IU sta=GUMO loc=00 chan=BHZ start=2014-10-01T00:00:00 end=2014-10-20T00:00:00 win=12 file=IU.GUMO.00.BHZ.2014-10-01T00:00:00.2014-10-20T00:00:00.12h.txt bin=SM mode=0 ymax=20@
+	* usage:
+	@python bin/ntk_plotPower.py@
+
+	* to plot power (note: the following example requires @NM.SLM.--.BHZ.2009-03-01.2009-03-31.12h.txt@ as the input file. If this file does not exist):
+		 # Generate PSDs: 
+			@python bin/ntk_computePSD.py param=computePSD net=NM sta=SLM  loc=DASH chan=BHZ start=2009-03-01T00:00:00 end=2009-03-31T00:00:00 xtype=period plot=0 verbose=0@
+		 # Combine PSD files using the @ntk_extractPsdHour.py@ script and note the output file name: 
+			@python bin/ntk_extractPsdHour.py net=NM sta=SLM loc=DASH chan=BHZ start=2009-03-01T00:00:00 end=2009-03-31T00:00:00 xtype=period verbose=0@
+		 # Compute power using the combined PSD file generated at step 2 above: 
+			@python bin/ntk_computePower.py net=NM sta=SLM loc=DASH chan=BHZ start=2009-03-01T00:00:00 end=2009-03-31T00:00:00 xtype=period file=NM.SLM.--.BHZ.2009-03-01.2009-03-31.period.txt verbose=0@
+		 # Compute 12-hour median power using the power file generated at step 3 above: 
+			@python bin/ntk_medianPower.py param=medianPower net=NM sta=SLM loc=DASH chan=BHZ start=2009-03-01T00:00:00 end=2009-03-31T00:00:00 xtype=period win=12 file=NM.SLM.--.BHZ.2009-03-01.2009-03-31.txt verbose=0@
+
+	* Now, plot the Secondary Microseism, SM :
+		@python bin/ntk_plotPower.py param=plotPower param=plotPower net=NM sta=SLM loc=DASH chan=BHZ start=2009-03-01T00:00:00 end=2009-03-31T00:00:00 win=12 bin=SM ymax=3 file=NM.SLM.--.BHZ.2009-03-01.2009-03-31.12h.txt ymax=0.06 bin=SM@
 
 !/attachments/download/693/IU.GUMO.00.BHZ.2014-10-01T00_00_00.2014-10-20T00_00_00.6h_SM_6h.png!
 
-h3.  COPYRIGHT (C) 2015  Product Team, IRIS Data Management Center 
+h3.  COPYRIGHT (C) 2020  Product Team, IRIS Data Management Center 
  
      This bundle is provided by the IRIS DMC Data Products Team WITHOUT ANY WARRANTY AND/OR SUPPORT
  
