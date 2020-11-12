@@ -9,28 +9,21 @@ h2. QUICK START
 
 h3. Installation:
  
-      See also the package's INSTALL.txt file
-     * install Python on your computer
+     See also the package's INSTALL.txt file
+      * install Python 3.8 or higher on your computer
+
      * additional required Python modules are:
-             . matplotlib
-             . numpy
-             . scipy
+             . matplotlib 3.3.3
+             . numpy 6.2
+
      * download the package under the installation directory.
-     * untar the package where you want to install (if you are also installing or have installed the PDF/PSD package of the Noise toolkit, 
-       it is recommended to install them both under the same directory.)
-      *WARNING*: untaring this package over an existing installation will overwrite the files. Make sure to save any changes you have made to scripts or parameter files, 
-      including  *param/common.py* used also by PDF/PSD package.
- 
-      *Note:* if you are installing this package on a PC, edit the *param/shared.py* file and set the *namingConvention* parameter to 'WINDOWS'   
+
+      *Note:* if you are installing this package on a PC, edit the *param/shared.py* file and set the *namingConvention* parameter to 'WINDOWS'     
 
  
 h3.   Running the scripts:
 
-h4.  If you want to go through a complete cycle of microseism computation, including PSD calculations:
-
-The package includes an example script (*run_Example.bat* for the Windows users and *run_Example.csh* for others) under the top directory to get you started (requires the "NTK PSD/PDF package":https://github.com/iris-edu/noise-toolkit/wiki/Noise-Toolkit-PDF-PSD-package-V.2). Script processes the BHZ channel of the CU.GTBY station with location code of *00* between 2012-10-24 00:00:00 UTC and 2012-10-27 00:00:00 UTC. This time window coincides with "Hurricane Sandy":https://ds.iris.edu/ds/products/meql-hurricane-sandy/ . At each step pay attention to the *COMMAND* output line that tells you the command it is using for that step: 
-
-The steps are:
+h4.  If you want to go through a complete cycle of microseism computation, including PSD calculations, the steps are:
 
            # compute PSD for the Z-component
            # bin the hourly PSD's
@@ -54,19 +47,20 @@ h2.   COMMENTS/QUESTIONS/SUGGESTIONS:
 * for issues, file a ticket under Issues
 
 h2.   HISTORY 
-     * R 0.6.0  2015-04-30 Manoch: Beta release
-     * 2014-10-07 Manoch: compute power based on a combined PSD file
-               with format similar to output of the ntk_extractPsdHour.py script (see NTK PSD/PDF package)
-     * 2013-10-07 Manoch: revision for production test
-     * 2013-03-14 Manoch: created
+     2020-11-16 V.2.0.0: Python 3 and adoption of PEP 8 style guide.
+     2015-04-22   file name correction
+     2014-11-24 V.0.5.0:  Beta release to compute power based on a combined PSD file
+                with format similar to output of the ntk_extractPsdHour.py script (see NTK PSD/PDF bundle)
+     * 2013-10-07 revision for production test
+     * 2013-03-14 created
 
 h2. USER"S GUIDE
  
-Use below examples to run/test the scripts and become familiar with them and edit the parameter files under IRIS_NTK/param to change parameters based on your needs.
+Use below examples to run/test the scripts and become familiar with them and edit the parameter files under the *param* directory to change parameters based on your needs.
  
 h3. Parameters
 
-All parameters are under the *param* directory. The "common.py" parameter file contains basic parameters shared by all parameter files. Please review ALL parameter to TO familiarize yourself with the script capabilities. For more information about this package, visit the IRIS DMC Noise Toolkit Data Product web page at:
+All parameters are under the *param* directory. The "shared.py" parameter file contains basic parameters shared by all parameter files. Please review ALL parameter to familiarize yourself with the script capabilities. For more information about this package, visit the IRIS DMC Noise Toolkit Data Product web page at:
 
             "http://ds.iris.edu/ds/products/noise-toolkit/":http://ds.iris.edu/ds/products/noise-toolkit/
 
@@ -79,30 +73,46 @@ h4. Usage:
  
 
 <pre>
-                         configuration file name           net     sta      loc    chan     PSD file type  mode=0       run with minimum message output
-                                         |                 |       |        |        |        |            | = verbose run in verbose mode
-                                         |                 |       |        |        |        |            |
-                                         |                 |       |        |        |        |            |          'combined' PSD file to read
-                                         |                 |       |        |        |        |            |              |
- python bin/ntk_computePower.py   param=computePower   net=NM sta=SLM loc=DASH chan=BHZ  type=period mode=verbose  file=NM.SLM.--.BHZ.2009-01-01T00:00:00.2010-01-01T00:00:00_period.txt
+	@python bin/ntk_computePower.py to display the usage message@
+ 
+	  OR
+
+	@python bin/ntk_computePower.py param=FileName net=network sta=station loc=location chandir=channel directory start=YYYY-MM-DDTHH:MM:SS end=YYYY-MM-DDTHH:MM:SS xtype=[period|frequency] verbose=[0|1]@
+
+	to perform extraction where:
+	 param		[default: computePower] the configuration file name 
+	 net		[required] network code
+	 sta		[required] station code
+	 loc		[required] location ID
+	 chan		[required] channel ID. 
+	 xtype		[required, period or frequency] X-axis type for the PSD files.
+	 start		[required] start date-time (UTC) for extraction (format YYYY-MM-DDTHH:MM:SS)
+	 end		[required] end date-time (UTC) for extraction (format YYYY-MM-DDTHH:MM:SS)
+	 verbose	[0 or 1, default: 0] to run in verbose mode set to 1
+	 file		[required] the "combined" PSD file (similar to the output of the ntk_extractPsdHour.py script)to read.
 </pre> 
 
 For more information visit:
 
-     "ds.iris.edu/ds/products/noise-toolkit-pdf-psd":http://ds.iris.edu/ds/products/noise-toolkit-pdf-psd/
+     "ds.iris.edu/ds/products/noise-toolkit-me/":http://ds.iris.edu/ds/products/noise-toolkit-me/
 
 h4. notes:
  
-     * In all examples it is assumed that the command is issued under the IRIS_NTK/ directory
+     * In all examples it is assumed that the command is issued under the root/ directory
      * The input PSD file should have the same format as the output of the ntk_extractPsdHour.py 
-       script (see "NTK PSD/PDF bundle":https://github.com/iris-edu/noise-toolkit/wiki/Noise-Toolkit-PDF-PSD-bundle) or PQLX's "*exPSDhour* script":http://pubs.usgs.gov/of/2010/1292/pdf/OF10-1292.pdf
-     * Use the run in verbose mode to tune the parameters before a production run (mode=0):
+       script (see "NTK PSD/PDF bundle":https://github.com/iris-edu/noise-toolkit/wiki/Noise-Toolkit-PDF-PSD-bundle-V.2) or PQLX's "*exPSDhour* script":http://pubs.usgs.gov/of/2010/1292/pdf/OF10-1292.pdf
+     * Use the run in verbose mode to tune the parameters before a production run (verbose=0):
 
-h4. Example: 
+h4. Examples: 
 
-     * example below may turn the verbose mode one. Once you have configured the script, you can turn it off by setting *mode=0*
+	* usage:
+	@python bin/ntk_computePower.py@
 
-@python bin/ntk_computePower.py   param=computePower   net=IU sta=GUMO loc=00 chan=BHZ  type=period mode=verbose file=IU.GUMO.00.BHZ.2014-09-30T00:00:00.2014-10-21T00:00:00.period.txt@
+	* assuming that you already have executed the following command to generate PSD files:
+	@python bin/ntk_extractPsdHour.py net=TA sta=O18A loc=DASH chan=BHZ start=2008-08-14T12:00:00 end=2008-08-14T12:30:00 xtype=period@
+
+	* compute power via:
+	@python bin/ntk_computePower.py param=computePower net=TA sta=O18A loc=DASH chan=BHZ xtype=period verbose=1  file=TA.O18A.--.BHZ.2008-08-14.2008-08-14.period.txt@
 
 h3.   Script: *ntk_medianPower.py*
  
@@ -114,14 +124,36 @@ h4.   Usage:
     
                                                                     
 <pre>
-                           parameter file         net    sta     loc      chan     start                      end             smoothing window
-                                     |             |      |       |         |         |                        |                    (hours)   
-                                     |             |      |       |         |         |                        |                       |      verbose mode (0 or verbose)
-                                     |             |      |       |         |         |                        |                       |        |
-                                     |             |      |       |         |         |                        |                       |        |            PSD power file name
-                                     |             |      |       |         |         |                        |                       |        |            |
-                                     |             |      |       |         |         |                        |                       |        |            |
- python ntk_medianPower.py param=medianPower  net=NM sta=SLM loc=DASH chan=BHZ start=2009-02-27T00:00:00 end=2009-04-02T00:00:00  win=12 mode=verbose file=NM.SLM.--.BHZ.2009-02-27T00:00:00.2009-04-02T00:00:00.txt
+ntk_medianPower.py to display the usage message (this message)
+
+	  OR
+
+	ntk_medianPower.py param=FileName net=network sta=station loc=location chan=channel  start=YYYY-MM-DDTHH:MM:SS end=YYYY-MM-DDTHH:MM:SS win=hour verbose=[0|1] file=PSD_file_name
+	to compute median power where:
+	  param		[default: medianPower] the configuration file name 
+	  net		[required] network code
+	  sta		[required] station code
+	  loc		[required] location ID
+	  chan		[required] channel ID
+	  win		[required] smoothing window length in hours 
+	  start		[required] start date-time (UTC) for extraction (format YYYY-MM-DDTHH:MM:SS)
+	  end		[required] end date-time (UTC) for extraction (format YYYY-MM-DDTHH:MM:SS)
+	 file		[required] PSD file name
+	  verbose	[0 or 1, default: 0] to run in verbose mode set to 1
+
+Input: 
+	The input PSD power file is expected to be under the "POWER" directory and should have the same format as the output of ntk_computePower.py script. 
+	The "computePower" parameter file can be used as the input parameter file for this script also.
+
+Output: 
+	The smooth PDFs are stored  under the corresponding "POWER"/window directory:
+	Win(h)     Dir
+	   6    ->  6h
+	  12    -> 12h
+	  24    ->  1d
+	  96    ->  4d
+	 384    -> 16d
+
 
 h5.  Input:
 
@@ -145,9 +177,16 @@ h4. NOTES:
  
      The output file name is printed at the end of the run and should be used when calling the plot script
 
-h4. example:
+h4. examples:
 
-@python bin/ntk_medianPower.py param=medianPower net=IU sta=GUMO loc=00 chan=BHZ start=2014-10-01T00:00:00 end=2014-10-20T00:00:00 win=12 mode=0 file=IU.GUMO.00.BHZ.2014-10-01T00:00:00.2014-10-20T00:00:00.txt@
+	* usage:
+	@python bin/ntk_medianPower.py@
+
+	* assuming that you have already computed power via:
+	@python bin/ntk_computePower.py param=computePower net=TA sta=O18A loc=DASH chan=BHZ xtype=period verbose=1  file=TA.O18A.--.BHZ.2008-08-14.2008-08-14.period.txt@
+
+	* then, compute median power via:
+	@python bin/ntk_medianPower.py param=medianPower net=TA sta=O18A loc=DASH chan=BHZ xtype=period verbose=0 win=12 start=2008-08-14T00:00:00 end=2008-08-14T23:00:00 file=TA.O18A.--.BHZ.2008-08-14.2008-08-14.txt@
 
 h3.   Script: *ntk_plotPower.py*
  
