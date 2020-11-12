@@ -98,7 +98,7 @@ A Python 3 script that calculates average power spectral densities for a given s
 	  Then
 	* computes PSDs for the waveform data and populates a file-based PSD database 
  
-h2. USAGE:
+h4. USAGE:
  
 
 <pre>
