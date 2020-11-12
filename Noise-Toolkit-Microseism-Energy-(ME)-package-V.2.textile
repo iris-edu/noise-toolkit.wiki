@@ -178,7 +178,7 @@ h4. NOTES:
  
      The output file name is printed at the end of the run and should be used when calling the plot script
 
-h4. examples:
+h4. Examples:
 
 	* usage:
 	@python bin/ntk_medianPower.py@
