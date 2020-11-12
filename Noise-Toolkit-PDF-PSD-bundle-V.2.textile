@@ -105,14 +105,10 @@ h4. USAGE:
 	ntk_computePSD.py to display the usage message
 	  OR
 	ntk_computePSD.py param=FileName client=[FDSN|FILES] net=network sta=station loc=location chan=channel(s) start=YYYY-MM-DDTHH:MM:SS end=YYYY-MM-DDTHH:MM:SS xtype=[period|frequency] plot=[0|1] verbose=[0|1] timing=[0|1]
-
-
-
 </pre> 
  
 h4. NOTES & EXAMPLES: 
  
-
  <br /><br />
      Please note that the "DeprecationWarning: Development and maintenance efforts will focus on the new obspy.fdsn client....." message
      that you receive from the script is caused by script loading the IRIS module, as described below for the infrasound stations, and should not
