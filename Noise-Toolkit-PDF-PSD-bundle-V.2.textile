@@ -105,16 +105,30 @@ h4. USAGE:
 	ntk_computePSD.py to display the usage message
 	  OR
 	ntk_computePSD.py param=FileName client=[FDSN|FILES] net=network sta=station loc=location chan=channel(s) start=YYYY-MM-DDTHH:MM:SS end=YYYY-MM-DDTHH:MM:SS xtype=[period|frequency] plot=[0|1] verbose=[0|1] timing=[0|1]
+
+
+	to perform computations where:
+	  param		[default: computePSD] the configuration file name 
+	  client	[default: FDSN] client to use to make data/metadata requests (FDSN or FILES) 
+	  net		[required] network code
+	  sta		[required] station code
+	  loc		[required] location ID
+	  chan		[default: BH?] channel ID(s); separate multiple channel codes by comma (no space)
+	  xtype		[period or frequency, default: period] X-axis type (period or frequency for outputs and plots)
+	  start		[required] start date-time (UTC) of the interval for which PSDs to be computed (format YYYY-MM-DDTHH:MM:SS)
+	  end		[required] end date-time (UTC) of the interval for which PSDs to be computed (format YYYY-MM-DDTHH:MM:SS)
+	  sw_width	[default: 0.25] Smoothing window width in octave
+	  sw_shift	[default: 0.125] Smoothing window shift in fraction of octave
+	  plotnm	[0 or 1, default 1] plot the New High/Low Noise Models [0|1]
+	  plot		[0 or 1, default: 0] to run in plot mode set to 1
+	  timing	[0 or 1, default: 0] to run in timing mode (set to 1 to output run times for different segments of the script)
+	  verbose	[0 or 1, default: 0] to run in verbose mode set to 1
 </pre> 
  
 h4. NOTES & EXAMPLES: 
  
  <br /><br />
-     Please note that the "DeprecationWarning: Development and maintenance efforts will focus on the new obspy.fdsn client....." message
-     that you receive from the script is caused by script loading the IRIS module, as described below for the infrasound stations, and should not
-     affect the run
-  
-     Use the run in plot or verbose mode to tune the parameters before a production run (mode=0):
+     Use the run in plot (plot=1) or verbose mode (verbose=1_ to tune the parameters before a production run (verbose=0 plot=0):
  <br /><br />
 @python bin/ntk_computePSD.py param=computePSD net=NM sta=SLM loc=DASH start=2009-01-01T00:00:00 end=2009-01-05T12:00:00 type=period mode=plot@
  
