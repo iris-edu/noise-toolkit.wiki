@@ -98,7 +98,7 @@ A Python 3 script that calculates average power spectral densities for a given s
 	  Then
 	* computes PSDs for the waveform data and populates a file-based PSD database 
  
-h4. USAGE:
+h2. USAGE:
  
 
 <pre>
@@ -169,7 +169,7 @@ h3. SCRIPT: *ntk_extractPsdHour.py*
       a Python script to extract PSDs for a given channel and bounding parameters.
  
  
-h4. USAGE:
+h2. USAGE:
  
  
 <pre>
@@ -200,6 +200,7 @@ h4. OUTPUT FORMAT:
 Date Hour X-value (period/frequency) Power with values separated using the "separator" character specified in the parameter file.
 
 h4. OUTPUT FILE:
+
 <pre>
 	Full path to the  output data file is provided at the end of the run. 
 
@@ -209,7 +210,7 @@ h4. OUTPUT FILE:
 		TA.O18A.--.BHZ.2008-08-14.2008-08-14.period.txt
 </pre>
 
- h4. EXAMPLES:
+ h4.  EXAMPLES:
 
 * usage:
 	@python bin/ntk_extractPsdHour.py@
