@@ -199,35 +199,55 @@ h4.  Usage:
     
                                                                     
 <pre>
-                               configuration  net   station    loc     chan     start date time     end date time            smoothing window (hours)
-                                    file       |        |        |       |           |                      |                       |                 bin to process(name as defined in the parameter file)
-                                     |         |        |        |       |           |                      |                       |                       |     
-                                     |         |        |        |       |           |                      |                       |                       |       maximum value for the y-axis
-                                     |         |        |        |       |           |                      |                       |  input median PSD power file  |     
-                                     |         |        |        |       |           |                      |                       |           |           |       |      | verbose mode on/off (0 or verbose)
-   python ntk_plotPower.py param=plotPower net=NET sta=STA  loc=LOC chan=CHAN start=YYYY-MM-DDTHH:MI:SS end=YYYY-MM-DDTHH:MI:SS  win=12  file=fileName   bin=SM ymax=12 mode=0
-  
-h4. Input:
-  
-   The PSD median power file created by ntk_medianPower.py 
-   
-   The output windowed PDFs are stored under the 
-   corresponding window directory as follows:
-  
-   Win(h)     Dir
-     6    ->  6h
-    12    -> 12h
-    24    ->  1d
-    96    ->  4d
-   384    -> 16d
-  
-  
- period range index:
- Index    Period range
- 1        1-5 local microseism
- 2       5-10 secondary microseism 
- 3      11-30 primary microseism
- 4     50-200 Earth hum  
+	ntk_plotPower.py to display the usage message (this message)
+	  OR
+	ntk_plotPower.py param=FileName net=network sta=station loc=location chandir=channel _irectory start=YYYY-MM-DDTHH:MM:SS end=YYYY-MM-DDTHH:MM:SS xtype=[period|frequency] verbose=[0|1] xtype=[period|frequency]
+
+	to perform extraction where:
+	  param		[default: plotPower] the configuration file name 
+	  net		[required] network code
+	  sta		[required] station code
+	  loc		[required] location ID
+	  chan		[required] channel ID
+	  bin		[required] bin to process(name as defined in the parameter file)
+	  ymax		maximum value for the y-axis
+	  file		[required] the median PSD power file frequency for outputs and plots)
+	  start		[required] start date-time (UTC) for extraction (format YYYY-MM-DDTHH:MM:SS)
+	  end		[required] end date-time (UTC) for extraction (format YYYY-MM-DDTHH:MM:SS)
+	  verbose	[0 or 1, default: 0] to run in verbose mode set to 1
+
+	   INPUT:
+
+	   The PSD median power file created by ntk_medianPower.py 
+
+
+	   The output windowed PDFs are stored under the corresponding window directory as follows:
+
+	   Win(h)     Dir
+
+	     6    ->  6h
+
+	    12    -> 12h
+
+	    24    ->  1d
+
+	    96    ->  4d
+
+	   384    -> 16d
+
+	  
+
+	 period range index:
+
+	 Index    Period range
+
+	 1        1-5 local microseism
+
+	 2       5-10 secondary microseism 
+
+	 3      11-30 primary microseism
+
+	 4     50-200 Earth hum
 </pre> 
 
 
