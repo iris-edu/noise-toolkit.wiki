@@ -1,4 +1,4 @@
-h2.   DESCRIPTION:
+h2.   DESCRIPTION (V.1.0):
  
 The IRIS DMC *Noise Toolkit  Polarization Attributes (POLAR) bundle* is a collection of 3 Python scripts that are configurable and allow users to conveniently calculate and extract polarization attributes of 3-C seismic data. Although this package takes advantage of the "FDSN Web service client for ObsPy":https://docs.obspy.org/packages/obspy.clients.fdsn.html to retrieve necessary waveform data, but it also allows users to process waveform data from their local files. This bundle is a standalone bundle that directly computes the spectra of the input waveform data in order to form the corresponding spectra covariance matrix for polarization analysis. As such, to use this bundle installation of other bundles of the Noise Toolkit is not necessary.
 
