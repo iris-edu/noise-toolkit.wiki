@@ -1,6 +1,6 @@
 h2.   DESCRIPTION:
  
-The *PDF/PSD package* provides three highly configurable Python 3 scripts to calculate waveform spectra. This package takes advantage of FDSN Web service client for ObsPy to retrieve necessary waveform data and it also allows users to process waveform data from their local files. This package provides PSD file collections similar to popular PQLX package (McNamara and Boaz, 2005, "https://www.usgs.gov/software/pqlx-a-software-tool-evaluate-seismic-station-performance":https://www.usgs.gov/software/pqlx-a-software-tool-evaluate-seismic-station-performance &#41;. 
+The *PDF/PSD package* provides three highly configurable Python 3 scripts to calculate waveform spectra. This package takes advantage of FDSN Web service client for ObsPy to retrieve necessary waveform data and it also allows users to process waveform data from their local files. This package provides PSD file collections similar to popular PQLX package (McNamara and Boaz, 2005, "https://www.usgs.gov/software/pqlx-a-software-tool-evaluate-seismic-station-performance":https://www.usgs.gov/software/pqlx-a-software-tool-evaluate-seismic-station-performance\&#41;. 
 
 The scripts included in this package are:
 
