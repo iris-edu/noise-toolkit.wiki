@@ -16,7 +16,7 @@ h2. QUICK START
 
 h3. Installation:
  
-     See also the bundle's INSTALL.txt file
+     See also the package's INSTALL.txt file
       * install Python 3.8 or higher on your computer
 
      * additional required Python modules are:
@@ -27,7 +27,7 @@ h3. Installation:
 
      * download the package under the installation directory.
 
-      *Note:* if you are installing this bundle on a PC, edit the *param/shared.py* file and set the *namingConvention* parameter to 'WINDOWS'   
+      *Note:* if you are installing this package on a PC, edit the *param/shared.py* file and set the *namingConvention* parameter to 'WINDOWS'   
  
 h3.   Running the scripts:
  
@@ -62,12 +62,12 @@ h2.   HISTORY
                    getResponseInventory - to build a list of response inventories under a given met directory
                    getResponseFromFile - to find response for a given Network, Station, Location and channel
                    added respDirectory to common.py parameter file to disable looking for response files on local drives, set this parameter to None. Otherwise, set it to the response directory path
-     * 2016-01-25 V.0.8.2: added polarization parameters to common.par and also made changes to some libraries in support of the polarization bundle
+     * 2016-01-25 V.0.8.2: added polarization parameters to common.par and also made changes to some libraries in support of the polarization package
                    added user and password parameters to common.par and ntk_computePSD.py in support of restricted data access
-     * 2015-04-30 V.0.8.1: added powerDirectory and imageDirectory parameters to common.par in support of ME bundle.
+     * 2015-04-30 V.0.8.1: added powerDirectory and imageDirectory parameters to common.par in support of ME package.
      * 2015-04-07 V.0.8.0: now produces clear messages for missing parameters in the parameter file. Addresses reported maximum period values. Minor bugs and enhancements
      * 2015-02-24 V.0.7.0: introduced two new parameters (performInstrumentCorrection, applyScale) to allow user avoid instrument correction also now user can turn od decon. filter
-     * 2014-11-24 V.0.6.2: documentation update and expansion of the common.py file to support Microseism Energy bundle
+     * 2014-11-24 V.0.6.2: documentation update and expansion of the common.py file to support Microseism Energy package
      * 2014-10-16 V.0.6.0: ntk_extractPsdHour.py output file name now includes the x-axis type
      * 2014-10-01 V.0.5.0: initial Beta release. Made the smoothing configurable, reorganized parameters for easier maintenance
      * 2014-05-20 modified the output format to:
@@ -226,7 +226,7 @@ h3. NOTES & EXAMPLES:
 
 h2.  COPYRIGHT (C) 2015202Product Team, IRIS Data Management Center 
  
-     This bundle is provided by the IRIS DMC Data Products Team WITHOUT ANY WARRANTY AND/OR SUPPORT
+     This package is provided by the IRIS DMC Data Products Team WITHOUT ANY WARRANTY AND/OR SUPPORT
  
      This is a free software; you can redistribute it and/or modify it under the terms of 
      the GNU Lesser General Public License as published by the Free Software Foundation; either version 3 
