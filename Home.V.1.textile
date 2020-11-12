@@ -1,4 +1,4 @@
-h3. Summary V.1.0
+h3. Summary (V.1.0):
 
 The IRIS DMC *Noise Toolkit* data product is a collection of three open-source Python 2.7 bundles that provide relatively simple Python/ObsPy scripts to:
 
