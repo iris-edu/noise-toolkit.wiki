@@ -76,8 +76,7 @@ h2.   HISTORY
          3. provide the extractPdf.py that will extract PSDs to create (hourly and daily)  PDFs for a given channel and bounding parameters. 
             The output is similar to the current PDF output from the PDF-PSD data product (http://ds.iris.edu/ds/products/pdf-psd/)
  
-            Users should be able to use the above outputs with their existing scripts that work with the PQLX and Quack outputs (hourly bin files have hour-minute
-            as the first column to avoid cross-reference to hour.bin file of Quack
+            Users should be able to use the above outputs with their existing scripts that work with the PQLX output
  
      * 2014-03-19: Added data file input option
      * 2014-03-07: Initial Alpha release 
