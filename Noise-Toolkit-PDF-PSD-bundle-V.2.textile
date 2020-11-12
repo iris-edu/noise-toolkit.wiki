@@ -158,33 +158,10 @@ Your request could extend over multiple days:
      set @requestClient = "FILES"@  to flag the script that the waveform data are coming from file and @fileTag = "{IRIS_NTK_PSD}/data/TEST/SAC/W*.SAC"@ to tell it which files to look at
     
  <br /><br />
-@python ntk_computePSD.py  net=TA sta=W5 loc=DASH start=2014-03-17T04:30:00 end=2014-03-17T05:30:00 type=period client=FILES plot=1@
+@python bin/ntk_computePSD.py  net=TA sta=W5 loc=DASH start=2014-03-17T04:30:00 end=2014-03-17T05:30:00 type=period client=FILES plot=1@
  
-     the most time consuming part of the process is the waveform request. Use BH? channel to request multiple channels (3 channels) at the same
-     time. This will cut down on the number of trips to get waveforms
- 
-     you can further cut the number of requests, when possible, by providing only 2 common characters of station name. This will be very helpful in processing data 
-
-     for arrays like TA that uses very uniform station naming, in example below TA.O6 --> TA.*O6*
-  <br /><br />
-@python bin/ntk_computePSD.py param=computePSD net=TA sta=O6 loc=DASH start=2013-10-01T11:00:00 end=2013-10-01T12:00:00 type=period mode=0@ 
-
-     in example below TA.25 --> TA.*25*
-  <br /><br />
-@python bin/ntk_computePSD.py param=computePSD net=TA sta=25 loc=DASH start=2013-10-01T11:00:00 end=2013-10-01T12:00:00 type=period mode=0@ 
-
-     keep your requests at reasonable size. Requesting too many stations may cause timeouts. Script will only write the timeout message and has no way
-     of handling it. Even for smaller requests there is a chance that data requests fail when timeout is reported. User should scan the output messages and re-queue the
-     timed out requests again.
- 
-     for production runs run one or more instances of scripts as a background process. In our limited testing each 3-channel 1 hour time window with 50% overlap takes
-     about 15 seconds to process.
-      <br /><br />
-@nohup python bin/ntk_computePSD.py param=computePSD net=NM sta=SLM  loc=DASH start=2010-01-01T00:00:00 end=2011-01-01T00:00:00 type=period mode=0 >& /tmp/psdSLM_2010 &@     
-
-     for more information on FDSN WS specifications see
-  
-"http://www.fdsn.org/webservices/FDSN-WS-Specifications-1.1.pdf":http://www.fdsn.org/webservices/FDSN-WS-Specifications-1.1.pdf 
+Requesting data from a FDSN data center, other than IRIS, is automatic and depends on the station you are requesting. For example requesting BHZ channel for GR.BFO:
+@python bin/ntk_computePSD.py param=computePSD net=GR sta=BFO loc=DASH chan=BHZ start=2020-10-01T00:00:00 end=2020-10-01T01:00:00 xtype=period plot=1@
 
 
 h3. SCRIPT: *ntk_extractPsdHour.py*
