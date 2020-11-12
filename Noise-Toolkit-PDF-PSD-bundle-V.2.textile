@@ -74,7 +74,7 @@ h2.   HISTORY
          1. compute hourly PSDs and store them under the psdDb directory (this will be similar to PQLX’s database) as basis for script outputs
          2. provide the extractPsdHourly.py script to extract PSD's for a given channel and bounding parameters. The output is similar to PQLX's exPSDhour script
          3. provide the extractPdf.py that will extract PSDs to create (hourly and daily)  PDFs for a given channel and bounding parameters. 
-            The output is similar to the current PDF output from the PDF-PSD data product (http://ds.iris.edu/ds/products/pdf-psd/)
+            The output is similar to the current PDF output from the PDF-PSD data product ("ds.iris.edu/ds/products/pdf-psd/":http://ds.iris.edu/ds/products/pdf-psd/)
  
             Users should be able to use the above outputs with their existing scripts that work with the PQLX output
  
