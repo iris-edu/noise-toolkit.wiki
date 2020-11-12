@@ -148,11 +148,11 @@ h4. USAGE:
  
  
 <pre>
-	@python bin/ntk_extractPolarHour.py@ to display the usage message (this message)
+	* python bin/ntk_extractPolarHour.py to display the usage message (this message)
 
 	  OR
 
-	@python bin/ ntk_extractPolarHour.py param=FileName net=network sta=station loc=location chandir=channel_directory start=YYYY-MM-DDTHH:MM:SS end=YYYY-MM-DDTHH:MM:SS xtype=[period|frequency] verbose=[0|1]@
+	* python bin/ ntk_extractPolarHour.py param=FileName net=network sta=station loc=location chandir=channel_directory start=YYYY-MM-DDTHH:MM:SS end=YYYY-MM-DDTHH:MM:SS xtype=[period|frequency] verbose=[0|1]
 
 	to perform extraction where:
 	  param		[default: extractPolarHour] the configuration file name 
