@@ -133,22 +133,10 @@ then you can instruct the script to get the waveform data from these files and c
      set 
 <br />
 @requestClient = "FILES"@  to flag the script that the waveform data are coming from file @fileTag = "{IRIS_NTK_PSD}/data/TEST/SAC/W*.SAC"@ to tell it which files to look at
-    
   <br /><br />
 @python bin/ntk_computePolarization.py net=TA sta=O18A loc=DASH start=2008-08-14T12:00:00 end=2008-08-14T13:30:00 type=period client=FILES plot=1@
  
-     the most time consuming part of the process is the waveform request.  Keep your requests at reasonable size. Requesting 
-too many stations may cause timeouts. Script will only write the timeout message and has no way of handling it. Even for 
-smaller requests there is a chance that data requests fail when timeout is reported. User should scan the output messages 
-and re-queue the timed out requests again.
  
-    for production runs run one or more instances of scripts as a background process. In our limited testing each 
-3-channel 1 hour time window with 50% overlap takes about 17 seconds to process.
-      <br /><br />
-@nohup python bin/ntk_computePolarization.py param=computePolarization net=TA sta=W56A loc=DASH start=2014-03-17T04:30:00 end=2014-03-17T05:30:00 type=frequency mode=time >& /tmp/polarW56A_2014 &@     
-     for more information on FDSN WS specifications see
-   <br /><br />
-@"www.fdsn.org/webservices/FDSN-WS-Specifications-1.1.pdf":http://www.fdsn.org/webservices/FDSN-WS-Specifications-1.1.pdf@ 
 
 
 h3. SCRIPT: *ntk_extractPolarHour.py*
@@ -160,22 +148,24 @@ h4. USAGE:
  
  
 <pre>
-python bin/ntk_extractPolarHour.py param=extractPolarHour net=NM sta=SLM loc=DASH chandir=BHZ_BHE_BHN start=2009-01-01T00:00:00 end=2009-01-02T00:00:00 type=frequency mode=0
+	@python bin/ntk_extractPolarHour.py@ to display the usage message (this message)
 
-param: configuration file name 
-net: network code
-sta: station code
-loc: location identifier
-start: interval start date time
-end: interval end date time
-type: x-axis type (period or frequency)
-mode:  verbose - run in verbose mode; 0 - run with minimum message output
+	  OR
+
+	@python bin/ ntk_extractPolarHour.py param=FileName net=network sta=station loc=location chandir=channel_directory start=YYYY-MM-DDTHH:MM:SS end=YYYY-MM-DDTHH:MM:SS xtype=[period|frequency] verbose=[0|1]@
+
+	to perform extraction where:
+	  param		[default: extractPolarHour] the configuration file name 
+	  net		[required] network code
+	  sta		[required] station code
+	  loc		[required] location ID
+	  chandir	[default: BHZ_BHE_BHN] is the channel directory under polarDb where the polarization output files are stored
+	  xtype		[period or frequency, default: period] X-axis type (period or frequency for outputs and plots)
+	  start		[required] start date-time (UTC) for extraction (format YYYY-MM-DDTHH:MM:SS)
+	  end		[required] end date-time (UTC) for extraction (format YYYY-MM-DDTHH:MM:SS)
+	  verbose	[0 or 1, default: 0] to run in verbose mode set to 1
 
 </pre>
- 
-h4. INPUT:
- 
-     The ntk_computePolarization.py output files
  
 h4. NOTES & EXAMPLES: 
     
@@ -183,7 +173,14 @@ h4. NOTES & EXAMPLES:
 with additional polarization attributes. The output path/file name are displayed at the end of the run.
   <br /><br />
  
-@python bin/ntk_extractPolarHour.py param=extractPolarHour net=NM sta=SLM loc=DASH chandir=BHZ_BHE_BHN start=2009-01-01T00:00:00 end=2009-01-02T00:00:00 type=period mode=0@ 
+* usage:
+	@python bin/ntk_extractPolarHour.py@
+
+* assuming that you already have executed the following command to generate polarization files:
+	@python bin/ntk_computePolarization.py net=NM sta=SLM loc=DASH start=2009-01-01T01:00:00 end=2009-01-01T03:00:00 xtype=frequency verbose=0@
+
+* you can perform extraction via:
+	@python bin/ntk_extractPolarHour.py param=extractPolarHour net=NM sta=SLM loc=DASH chandir=BHZ_BHE_BHN start=2009-01-01T01:00:00 end=2009-01-01T0:00:00 xtype=frequency verbose=0@
 
 h3.   SCRIPT: *ntk_binPolarDay.py*
  
@@ -194,19 +191,23 @@ h3.   SCRIPT: *ntk_binPolarDay.py*
 h4.   USAGE:
     
                                                                     
-<pre>
-  <br /><br />                                                      
-python bin/ntk_binPolarDay.py param=binPolarDay net=NM sta=SLM loc=DASH chandir=BHZ_BHE_BHN start=2009-01-01 end=2009-01-02 type=frequency mode=0
-   
-param: configuration file name 
-net: network code
-sta: station code
-loc: location identifier
-chandir: channel directory
-start: interval start date time
-end: interval end date time
-type: x-axis type (period or frequency)
-mode: plot - verbose - run in verbose mode; 0 - run with minimum message output
+<pre>                                                     
+	* python bin/ntk_binPolarDay.py display the usage message
+
+	  OR
+
+	* python bin/ntk_binPolarDay.py param=FileName net=network sta=station loc=location chandir=channel_directory start=YYYY-MM-DDTHH:MM:SS end=YYYY-MM-DDTHH:MM:SS xtype=[period|frequency] verbose=[0|1]
+
+	to perform extraction where:
+	  param		[default: binPolarDay] the configuration file name 
+	  net		[required] network code
+	  sta		[required] station code
+	  loc		[required] location ID
+	  chandir	[default: BHZ_BHE_BHN] is the channel directory under polarDb where the polarization output files are stored.
+	  xtype		[period or frequency, default: period] X-axis type (period or frequency for outputs and plots)
+	  start		[required] start date-time (UTC) for extraction (format YYYY-MM-DDTHH:MM:SS)
+	  end		[required] end date-time (UTC) for extraction (format YYYY-MM-DDTHH:MM:SS)
+	  verbose	[0 or 1, default: 0] to run in verbose mode set to 1
 
 </pre> 
 
@@ -214,16 +215,29 @@ h4.  INPUT:
  
      The ntk_computePolarization.py output files
  
+h4.  OUTPUT:
+	Full paths to the daily and hourly output data files are provided at the end of the run. You may turn off hourly file output via the configuration file.
+
+	The daily and hourly output file names have the following form respectively:
+		D???.bin and H???.bin (??? represents 3-digit day of the year)
+	for example:
+		D227.bin and H227.bin
  
 h4. NOTES & EXAMPLES: 
  
-     <br /><br />
-@python bin/ntk_binPolarDay.py param=binPolarDay net=NM sta=SLM loc=DASH chandir=BHZ_BHE_BHN start=2009-01-01 end=2009-01-02 type=frequency mode=0@
-     Full path to the output data file(s) is provided at the end of the run. You may turn off hourly file output via the configuration file
+     <br />
+* usage:
+	@python bin/ntk_binPolarDay.py@
+
+*  assuming that you already have executed the following command to generate polarization files:
+	@python bin/python ntk_computePolarization.py net=NM sta=SLM loc=DASH start=2009-01-01T01:00:00 end=2009-01-01T03:00:00 xtype=frequency verbose=0@
+
+* you can bin the polarization parameters into daily files: 
+	@python bin/ntk_binPolarDay.py param=binPolarDay net=NM sta=SLM loc=DASH start=2009-01-01T01:00:00 end=2009-01-01T03:00:00 xtype=frequency verbose=0@
 
 
 
-h2.  COPYRIGHT (C) 2015  Product Team, IRIS Data Management Center 
+h2.  COPYRIGHT (C) 2020  Product Team, IRIS Data Management Center 
  
      This bundle is provided by the IRIS DMC Data Products Team WITHOUT ANY WARRANTY AND/OR SUPPORT
  
