@@ -216,6 +216,7 @@ h4.  INPUT:
      The ntk_computePolarization.py output files
  
 h4.  OUTPUT:
+
 	Full paths to the daily and hourly output data files are provided at the end of the run. You may turn off hourly file output via the configuration file.
 
 	The daily and hourly output file names have the following form respectively:
