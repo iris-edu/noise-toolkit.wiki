@@ -127,7 +127,6 @@ h4. USAGE:
  
 h4. NOTES & EXAMPLES: 
  
- <br /><br />
      Use the run in plot (plot=1) or verbose mode (verbose=1_ to tune the parameters before a production run (verbose=0 plot=0):
  <br /><br />
 @python bin/ntk_computePSD.py param=computePSD net=NM sta=SLM loc=DASH start=2009-01-01T00:00:00 end=2009-01-05T12:00:00 type=period mode=plot@
