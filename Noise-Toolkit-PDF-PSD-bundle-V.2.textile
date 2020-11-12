@@ -155,7 +155,7 @@ Your request could extend over multiple days:
      then you can instruct the script to get the waveform data from these files and connect to Web Services for the response information
      only. To do this you need to update two parameters in your parameter file (such pas param/computePSD.py):
      <br />
-     set *requestClient = "FILES"*  to flag the script that the waveform data are coming from file and *fileTag = "{IRIS_NTK_PSD}/data/TEST/SAC/W\*.SAC"_@ to tell it which files to look at
+     set *requestClient = "FILES"*  to flag the script that the waveform data are coming from file and *fileTag = "{IRIS_NTK_PSD}/data/TEST/SAC/W&ast;.SAC"* to tell it which files to look at
     
  <br /><br />
 @python bin/ntk_computePSD.py param=computePSD net=TA sta=W5 loc=DASH start=2014-03-17T04:30:00 end=2014-03-17T05:30:00 type=period mode=0@
