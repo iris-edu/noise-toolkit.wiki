@@ -80,51 +80,62 @@ h4. USAGE:
  
 
 <pre>
-python bin/ntk_computePolarization.py param=computePolarization net=NM sta=SLM loc=DASH start=2009-01-01T01:00:00 end=2009-01-01T02:00:00 type=frequency mode=plot
-          
-param: configuration file name 
-net: network code
-sta: station code
-loc: location identifier
-start: interval start date time
-end: interval end date time
-type: x-axis type (period or frequency)
-mode: plot - run in plot mode; time - run in timing mode;  verbose - run in verbose mode; 0 - run with minimum message output
+	* ntk_computePolarization.py to display the usage message
+
+	  OR
+
+	* ntk_computePolarization.py param=FileName client=[FDSN|FILES] net=network sta=station loc=location chan=channel(s) start=YYYY-MM-DDTHH:MM:SS end=YYYY-MM-DDTHH:MM:SS xtype=[period|frequency] plot=[0|1] verbose=[0|1] timing=[0|1]
+
+	to perform computations where:
+	  param		[default: computePolarization] the configuration file name 
+	  client	[default: FDSN] client to use to make data/metadata requests (FDSN or FILES) 
+	  net		[required] network code
+	  sta		[required] station code
+	  loc		[required] location ID
+	  chan		[default: BH?] channel ID(s); separate multiple channel codes by comma (no space)
+	  xtype		[period or frequency, default: period] X-axis type (period or frequency for outputs and plots)
+	  start		[required] start date-time (UTC) of the interval for which PSDs to be computed (format YYYY-MM-DDTHH:MM:SS)
+	  end		[required] end date-time (UTC) of the interval for which PSDs to be computed (format YYYY-MM-DDTHH:MM:SS)
+	  sw_width	[default: 0.25] Smoothing window width in octave
+	  sw_shift	[default: 0.125] Smoothing window shift in fraction of octave
+	  plot		[0 or 1, default: 0] to run in plot mode set to 1
+	  plotnm	[0 or 1, default 1] plot the New High/Low Noise Models [0|1]
+	  timing	[0 or 1, default: 0] to run in timing mode (set to 1 to output run times for different segments of the script)
+	  verbose	[0 or 1, default: 0] to run in verbose mode set to 1
 
 </pre> 
  
 
 h4. NOTES & EXAMPLES: 
-  <br /><br />
-     *IN ALL EXAMPLES IT IS ASSUMED THAT THE COMMAND IS ISSUED UNDER THE IRIS_NTK/ DIRECTORY*
-  <br /><br />
-     Please note that the "DeprecationWarning: Development and maintenance efforts will focus on the new obspy.fdsn client....." message
-that you receive from the script is caused by script loading the IRIS module and should not affect the run
   
-     Use the run in plot or verbose mode to tune the parameters before a production run (mode=0, minimum message output):
+     Use the run in plot or verbose mode to tune the parameters before a production run (verbose=0, minimum message output):
   <br /><br />
-@python bin/ntk_computePolarization.py param=computePolarization net=NM sta=SLM loc=DASH start=2009-01-01T01:00:00 end=2009-01-01T02:00:00 type=frequency mode=0@
- 
-     Use the x-axis type to not only define the axis type but also ask the script to create regular sampling in the corresponding 
-log period or log frequency. The first sample is placed at xStart second or xStart Hz as defined in the parameter file and 
-log-regular samples are created on both sides. User may set xStart='Nyquist' in the parameter file to set the Nyquist 
-frequency as the reference. The former option will result the  same period or frequency samples regardless of the station 
-sampling interval
-  <br /><br />
-@python bin/ntk_computePolarization.py param=computePolarization net=NM sta=SLM loc=DASH start=2009-01-01T00:00:00 end=2009-01-02T00:00:00 type=frequency mode=0@ 
+	* usage:
+	@python bin/ntk_computePolarization.py@
 
-     If you already have your waveform data saved on a local storage as valid file format such as SAC, MSEED, CSS, etc.
-(see #supported-formats at http://docs.obspy.org/packages/autogen/obspy.core.stream.read.html#supported-formats)
+	* compute and output polarization parameters to files:
+	@python bin/ntk_computePolarization.py net=TA sta=O18A loc=DASH start=2008-08-14T12:00:00 end=2008-08-14T13:30:00@
+
+	* compute and output polarization parameters (as a function of  frequency) to files and also plot them:
+	@python bin/ntk_computePolarization.py net=TA sta=O18A loc=DASH start=2008-08-14T12:00:00 end=2008-08-14T13:00:00 xtype=frequency plot=1@
+
+	* apply more smoothing:
+	@python bin/ntk_computePolarization.py param=computePolarization net=TA sta=O18A loc=DASH start=2008-08-14T12:00:00 end=2008-08-14T13:00:00 xtype=period sw_width=0.5 sw_shift=0.25 plot=1@
+	@python bin/ntk_computePolarization.py param=computePolarization net=TA sta=O18A loc=DASH start=2008-08-14T12:00:00 end=2008-08-14T13:30:00 xtype=period sw_width=1 plot=1@
+	@python bin/ntk_computePolarization.py param=computePolarization net=TA sta=959A loc=DASH start=2013-10-01T11:00:00 end=2013-10-01T13:00:00 xtype=period plot=1@
+
+     If you already have your waveform data saved on a local storage under format such as SAC, MSEED, CSS, etc.
+(see #supported-formats at "http://docs.obspy.org/packages/autogen/obspy.core.stream.read.html#supported-formats":http://docs.obspy.org/packages/autogen/obspy.core.stream.read.html#supported-format)
 then you can instruct the script to get the waveform data from these files and connect to Web Services for the response information
 only. To do this you need to update two parameters in your parameter file (such pas param/computePolarization.py):
       <br /><br />
      set 
  <br /><br />
-_requestClient = "FILES"  to flag the script that the waveform data are coming from file
-       fileTag       = "{IRIS_NTK_PSD}/data/TEST/SAC/W*.SAC" to tell it which files to look at_
+@requestClient = "FILES"@  to flag the script that the waveform data are coming from file
+       @fileTag = "{IRIS_NTK_PSD}/data/TEST/SAC/W*.SAC"@ to tell it which files to look at
     
   <br /><br />
-@python bin/ntk_computePolarization.py param=computePolarization net=TA sta=W5 loc=DASH start=2014-03-17T04:30:00 end=2014-03-17T05:30:00 type=frequency mode=plot@
+@python bin/ntk_computePolarization.py net=TA sta=O18A loc=DASH start=2008-08-14T12:00:00 end=2008-08-14T13:30:00 type=period client=FILES plot=1@
  
      the most time consuming part of the process is the waveform request.  Keep your requests at reasonable size. Requesting 
 too many stations may cause timeouts. Script will only write the timeout message and has no way of handling it. Even for 
