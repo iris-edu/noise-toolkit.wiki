@@ -16,12 +16,12 @@
 
 Previous release (V.1) Wiki pages
 
-* [Noise Toolkit][home]
-* [PDF/PSD Package][psd_package]
-* [Microseism Energy Package][me_package]
-* [Polarization Attributes Package][polar_package]
+* [Noise Toolkit][home_1]
+* [PDF/PSD Package][psd_package_1]
+* [Microseism Energy Package][me_package_1]
+* [Polarization Attributes Package][polar_package_1]
 
-[home]: https://github.com/iris-edu/noise-toolkit/wiki/Home.V.1
-[psd_package]: https://github.com/iris-edu/noise-toolkit/wiki/Noise-Toolkit-PDF-PSD-bundle-V.1
-[me_package]: https://github.com/iris-edu/noise-toolkit/wiki/Noise-Toolkit-Microseism-Energy-(ME)-bundle-V.1
-[polar_package]: https://github.com/iris-edu/noise-toolkit/wiki/Noise-Toolkit-Polarization-Attributes-bundle-V.1
+[home_1]: https://github.com/iris-edu/noise-toolkit/wiki/Home.V.1
+[psd_package_1]: https://github.com/iris-edu/noise-toolkit/wiki/Noise-Toolkit-PDF-PSD-bundle-V.1
+[me_package_1]: https://github.com/iris-edu/noise-toolkit/wiki/Noise-Toolkit-Microseism-Energy-(ME)-bundle-V.1
+[polar_package_1]: https://github.com/iris-edu/noise-toolkit/wiki/Noise-Toolkit-Polarization-Attributes-bundle-V.1
