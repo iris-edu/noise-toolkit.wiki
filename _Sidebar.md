@@ -1,4 +1,4 @@
-# Noise Toolkit Wiki:
+# Noise Toolkit Wikis:
 
 * [Noise Toolkit][home]
 * [PDF/PSD Package][psd_package]
@@ -14,7 +14,7 @@
 ***
 ***
 
-Previous release (V.1) Wiki pages
+Previous release (V.1) Wikis:
 
 * [Noise Toolkit][home_1]
 * [PDF/PSD Package][psd_package_1]
