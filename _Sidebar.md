@@ -1,4 +1,4 @@
-# Noise Toolkit Wiki pages:
+# Noise Toolkit Wik:
 Wiki pages
 
 * [Noise Toolkit][home]
