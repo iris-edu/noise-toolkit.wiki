@@ -1,4 +1,4 @@
-# Noise Toolkit documentation:
+# Noise Toolkit docs:
 
 * [Noise Toolkit Overview][home]
 * [PDF/PSD Package][psd_package]
@@ -14,7 +14,7 @@
 ***
 ***
 
-Previous release (V.1) documentation:
+Previous release (V.1) docs:
 
 * [Legacy Noise Toolkit Overview][home_1]
 
