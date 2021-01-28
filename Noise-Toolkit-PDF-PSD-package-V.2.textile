@@ -218,7 +218,7 @@ h4. OUTPUT FILE:
 		TA.O18A.--.BHZ.2008-08-14.2008-08-14.period.txt
 </pre>
 
- h4.  EXAMPLES:
+h4.  EXAMPLES:
 
 * usage:
 	@python bin/ntk_extractPsdHour.py@
